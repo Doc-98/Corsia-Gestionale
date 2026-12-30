@@ -18,12 +18,12 @@ describe('Aspetto', () => {
 
     await fireEvent.click(compatta);
     expect(compatta.getAttribute('aria-checked')).toBe('true');
-    expect(localStorage.getItem('leone:densita')).toBe('compatta');
+    expect(localStorage.getItem('corsia:densita')).toBe('compatta');
     expect(document.documentElement.dataset.densita).toBe('compatta');
 
     await fireEvent.click(comoda);
     expect(comoda.getAttribute('aria-checked')).toBe('true');
-    expect(localStorage.getItem('leone:densita')).toBeNull();
+    expect(localStorage.getItem('corsia:densita')).toBeNull();
     expect(document.documentElement.dataset.densita).toBeUndefined();
   });
 });

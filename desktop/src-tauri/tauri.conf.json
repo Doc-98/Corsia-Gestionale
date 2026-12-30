@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Leone Gestionale",
+  "productName": "Corsia Gestionale",
   "version": "0.1.0",
-  "identifier": "it.leonexiii.gestionale",
+  "identifier": "it.corsia.gestionale",
   "build": {
     "frontendDist": "../avvio"
   },
@@ -11,7 +11,7 @@
     "windows": [
       {
         "label": "principale",
-        "title": "Leone Gestionale",
+        "title": "Corsia Gestionale",
         "width": 1366,
         "height": 860,
         "minWidth": 1024,
@@ -29,7 +29,7 @@
       "msi",
       "nsis"
     ],
-    "publisher": "Leone Gestionale",
+    "publisher": "Corsia Gestionale",
     "shortDescription": "Il gestionale della società sportiva",
     "category": "Business",
     "icon": [
@@ -44,6 +44,7 @@
         "type": "downloadBootstrapper"
       },
       "wix": {
+        "upgradeCode": "245a511e-2c7d-54e4-b798-5ee2ccd083d6",
         "language": "it-IT"
       },
       "nsis": {

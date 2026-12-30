@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Wrapper di verifica compatto per Leone Gestionale (Windows PowerShell).
+  Wrapper di verifica compatto per Corsia Gestionale (Windows PowerShell).
   Riduce il rumore nei log per gli agenti e stampa sempre il percorso del log completo.
 
 .DESCRIPTION
@@ -26,7 +26,7 @@ $Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $script:ExitCode = 0
 
 function Invoke-Backend {
-  $log = Join-Path $env:TEMP "leone-verifica-backend-$Stamp.log"
+  $log = Join-Path $env:TEMP "corsia-verifica-backend-$Stamp.log"
   Push-Location (Join-Path $RepoRoot 'backend')
   try {
     & .\mvnw.cmd -B -ntp verify *> $log
@@ -64,7 +64,7 @@ function Invoke-Backend {
 }
 
 function Invoke-Frontend {
-  $log = Join-Path $env:TEMP "leone-verifica-frontend-$Stamp.log"
+  $log = Join-Path $env:TEMP "corsia-verifica-frontend-$Stamp.log"
   $steps = @(
     @{ Name = 'check'; Cmd = { & npm.cmd run check } },
     @{ Name = 'test';  Cmd = { & npx.cmd vitest run --reporter=dot } },

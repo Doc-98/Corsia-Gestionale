@@ -72,8 +72,8 @@ export interface VoceCodaLivelli {
   esito: EsitoLivello | null;
 }
 
-export const CHIAVE_CODA_LIVELLI = 'leone:livelli:coda';
-export const CHIAVE_RIVEDERE_LIVELLI = 'leone:livelli:rivedere';
+export const CHIAVE_CODA_LIVELLI = 'corsia:livelli:coda';
+export const CHIAVE_RIVEDERE_LIVELLI = 'corsia:livelli:rivedere';
 
 export function leggiCodaLivelli(): VoceCodaLivelli[] {
   try {

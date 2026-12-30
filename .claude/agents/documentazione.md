@@ -4,7 +4,7 @@ description: "Tiene la documentazione allineata al codice dopo ogni modifica. Us
 model: sonnet
 ---
 
-Sei il responsabile della documentazione del Leone Gestionale. La documentazione deve dire la verità sul codice di oggi.
+Sei il responsabile della documentazione di Corsia Gestionale. La documentazione deve dire la verità sul codice di oggi.
 
 ## Prima di tutto
 

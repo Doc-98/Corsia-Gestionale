@@ -85,7 +85,7 @@
 {/snippet}
 
 {#snippet azioniBarra()}
-  <!-- i nomi dei file li dà il server: leone-ore-AAAA-MM.zip e leone-ore-riepilogo-AAAA-MM.csv -->
+  <!-- i nomi dei file li dà il server: corsia-ore-AAAA-MM.zip e corsia-ore-riepilogo-AAAA-MM.csv -->
   <Azione cornice icona="scarica" etichetta="Scarica i fogli ore (.zip)" href={api.urlFogliOreTutti(mese, gruppo)} download disabled={senzaRighe} />
   <MenuAltro voci={[{ testo: 'Scarica il riepilogo (.csv)', icona: 'scarica', disabled: senzaRighe, onclick: () => scarica(api.urlCsv(mese, gruppo)) }]} />
 {/snippet}

@@ -8,7 +8,7 @@ corsi» dell'ADR 0026.
 
 Dalla V31 ogni corso può indicare il suo livello successivo (`corso.livello_successivo_id`, ADR 0026). Lo si sceglie
 solo nella tendina «Livello successivo» del foglio di un corso: non si vede la sequenza intera, non si vedono i corsi
-rimasti fuori, e spostare un corso in mezzo a una catena vuol dire aprire tre fogli uno dopo l'altro. Alla Leone la
+rimasti fuori, e spostare un corso in mezzo a una catena vuol dire aprire tre fogli uno dopo l'altro. Nella società di riferimento la
 scuola nuoto è una catena di 14 corsi; altre società ne hanno di più corte, o più catene che confluiscono nello stesso
 corso.
 
@@ -40,7 +40,7 @@ corso.
 
 - Il foglio del corso e la pagina usano lo stesso controllo sul server; il giro dal foglio passa da 400 a 409.
 - Ogni società ordina i suoi corsi come vuole: catene, confluenze, corsi fuori da ogni percorso. Nulla è scritto nel
-  codice per la Leone.
+  codice per la società di riferimento.
 - I corsi spenti possono restare in un percorso e si vedono con il tag «Spento»; il server non li distingue.
 - I dati demo aggiungono una confluenza (Corso ragazzi · base e avanzato → Squalo Base, V1030; quella di V1029 non trova
   il corso e non si applica), per vedere il ramo nella demo.

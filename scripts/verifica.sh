@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wrapper di verifica compatto per Leone Gestionale (Linux / macOS / Git Bash / Claude cloud).
+# Wrapper di verifica compatto per Corsia Gestionale (Linux / macOS / Git Bash / Claude cloud).
 # Riduce il rumore nei log per gli agenti e stampa sempre il percorso del log completo.
 #
 # Uso:
@@ -22,7 +22,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 EXIT_CODE=0
 
 run_backend() {
-  local log="${TMP_DIR}/leone-verifica-backend-${STAMP}.log"
+  local log="${TMP_DIR}/corsia-verifica-backend-${STAMP}.log"
   local code=0
 
   # Mantiene invariate eventuali variabili del DB esterno (es. sessioni cloud senza Docker)
@@ -53,14 +53,14 @@ run_backend() {
 }
 
 run_frontend() {
-  local log="${TMP_DIR}/leone-verifica-frontend-${STAMP}.log"
+  local log="${TMP_DIR}/corsia-verifica-frontend-${STAMP}.log"
   local code=0
   : > "${log}"
 
   run_fe_step() {
     local name="$1"
     shift
-    local step_log="${TMP_DIR}/leone-verifica-fe-${name}-${STAMP}.log"
+    local step_log="${TMP_DIR}/corsia-verifica-fe-${name}-${STAMP}.log"
     local step_code=0
     echo "=== frontend: ${name} ===" >> "${log}"
     (cd "${REPO_ROOT}/frontend" && "$@") > "${step_log}" 2>&1 || step_code=$?

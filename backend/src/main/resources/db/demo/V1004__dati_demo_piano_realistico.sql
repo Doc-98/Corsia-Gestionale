@@ -22,15 +22,15 @@ from generate_series(1, 5) as n;
 
 -- ── Istruttori inventati ────────────────────────────────────────────────────
 insert into persona (id, nome, cognome, email) values
-    ('00000000-0000-0000-0000-000000000106', 'Sara', 'Moretti', 'sara@demo.leone'),
-    ('00000000-0000-0000-0000-000000000107', 'Davide', 'Rinaldi', 'davide@demo.leone'),
-    ('00000000-0000-0000-0000-000000000108', 'Elena', 'Fontana', 'elena@demo.leone'),
-    ('00000000-0000-0000-0000-000000000109', 'Matteo', 'Greco', 'matteo@demo.leone');
+    ('00000000-0000-0000-0000-000000000106', 'Sara', 'Moretti', 'sara@demo.corsia'),
+    ('00000000-0000-0000-0000-000000000107', 'Davide', 'Rinaldi', 'davide@demo.corsia'),
+    ('00000000-0000-0000-0000-000000000108', 'Elena', 'Fontana', 'elena@demo.corsia'),
+    ('00000000-0000-0000-0000-000000000109', 'Matteo', 'Greco', 'matteo@demo.corsia');
 insert into account (id, persona_id, email, password_hash) values
-    ('00000000-0000-0000-0000-000000000206', '00000000-0000-0000-0000-000000000106', 'sara@demo.leone', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
-    ('00000000-0000-0000-0000-000000000207', '00000000-0000-0000-0000-000000000107', 'davide@demo.leone', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
-    ('00000000-0000-0000-0000-000000000208', '00000000-0000-0000-0000-000000000108', 'elena@demo.leone', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
-    ('00000000-0000-0000-0000-000000000209', '00000000-0000-0000-0000-000000000109', 'matteo@demo.leone', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e');
+    ('00000000-0000-0000-0000-000000000206', '00000000-0000-0000-0000-000000000106', 'sara@demo.corsia', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
+    ('00000000-0000-0000-0000-000000000207', '00000000-0000-0000-0000-000000000107', 'davide@demo.corsia', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
+    ('00000000-0000-0000-0000-000000000208', '00000000-0000-0000-0000-000000000108', 'elena@demo.corsia', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
+    ('00000000-0000-0000-0000-000000000209', '00000000-0000-0000-0000-000000000109', 'matteo@demo.corsia', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e');
 insert into assegnazione_ruolo (account_id, ruolo, impianto_id)
 select id, 'STAFF', '00000000-0000-0000-0000-0000000000b1' from account where id in
     ('00000000-0000-0000-0000-000000000206', '00000000-0000-0000-0000-000000000207',

@@ -2,7 +2,7 @@
  * Stato della barra laterale su desktop (espansa 248 px o ridotta a icon rail 68 px).
  * Preferenza per dispositivo, salvata in `localStorage` e commutabile con il pulsante o la scorciatoia `[`.
  */
-export const CHIAVE_BARRA_LATO = 'leone:barra-lato';
+export const CHIAVE_BARRA_LATO = 'corsia:barra-lato';
 
 function leggi(): boolean {
   try {

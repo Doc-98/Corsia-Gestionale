@@ -17,7 +17,7 @@ segreteria.
   server genera un codice breve monouso (es. `K7M4-P9X2`, valido per il tempo configurato per completare l'abbinamento,
   di base 1 ora, da 1 a 24 ore) e ne salva solo l'hash SHA-256. Sul dispositivo della società, un utente autenticato
   inserisce il codice (o apre il QR): il server genera un token casuale a 256 bit, salva solo il suo hash, porta il
-  dispositivo in stato `ATTIVO` e imposta il cookie `HttpOnly` `LEONE_DISPOSITIVO` (`SameSite=Lax`, `Path=/api`, durata
+  dispositivo in stato `ATTIVO` e imposta il cookie `HttpOnly` `CORSIA_DISPOSITIVO` (`SameSite=Lax`, `Path=/api`, durata
   1 anno, indipendente dalla sessione dell'utente così sopravvive al cambio account; una volta abbinato resta attivo
   fino a revoca). Un filtro di sicurezza (`DispositivoFilter`) risolve il cookie a ogni richiesta dal database: revocare
   un dispositivo (`stato = REVOCATO`, `token_hash = null`) ha effetto alla richiesta immediatamente successiva.
@@ -50,7 +50,7 @@ segreteria.
 - Il rate-limit sui tentativi di abbinamento con codice vale **per singolo account autenticato** (non per IP condiviso in
   NAT): dopo 5 tentativi falliti in una finestra scorrevole di 10 minuti risponde `429` fino alla scadenza della finestra;
   un abbinamento riuscito azzera il contatore dei tentativi dell'account.
-- `POST /api/dispositivi-registrati/scollega-questo` rimuove solo il cookie `LEONE_DISPOSITIVO` dal browser corrente (senza
+- `POST /api/dispositivi-registrati/scollega-questo` rimuove solo il cookie `CORSIA_DISPOSITIVO` dal browser corrente (senza
   revocare il record lato server, operazione riservata a chi ha `DISPOSITIVI`).
 - Su `POST /api/dispositivi-registrati/{id}/revoca` la validazione del `motivo` (max 250 caratteri → `400`) viene sempre
   eseguita prima del controllo idempotente su dispositivi già `REVOCATO`.

@@ -28,7 +28,7 @@ del 06/12/2026 (bandi pubblici, piscine italiane, gestionali del settore) ha mos
 - i gestionali assegnano i turni a mano su una griglia; nessuno descrive un abbinamento automatico;
 - le proposte scadono in tempi diversi: più lunghi per la riconferma, brevissimi per lo scorrimento a ridosso dell'inizio.
 
-Come sempre il gestionale serve a qualsiasi società: i valori della Leone sono impostazioni di partenza.
+Come sempre il gestionale serve a qualsiasi società: i valori della società di riferimento sono impostazioni di partenza.
 
 ## Decisione
 
@@ -138,7 +138,7 @@ torna valida da sé, se il posto c'è ancora.
 - I **criteri sono categorie in ordine**, scelte dalla società (Impostazioni › Campagne, poi copiati nella campagna):
   «frequentava prima» (iscritto nell'impianto nel periodo o nella stagione precedente), «ha un fratello o una sorella
   iscritti o riconfermati», «fa parte del gruppo …» (uno per gruppo; vale solo l'appartenenza verificata). L'ordine di
-  arrivo chiude sempre l'elenco e non si toglie. Esempio della Leone: frequentava prima → fratelli → alunni
+  arrivo chiude sempre l'elenco e non si toglie. Esempio della società di riferimento: frequentava prima → fratelli → alunni
   dell'Istituto → ordine di arrivo.
 - Una richiesta sta nella **prima categoria** che soddisfa; dentro la categoria, l'ordine di arrivo.
 - Le riconferme non sono in graduatoria: hanno il posto nel livello finché non scadono.
@@ -422,7 +422,7 @@ in più «Cambiare l'importo proposto»; chiusura e acconto nella campagna: «Ca
   prima rata è pagata (regole nella 7c). Se scade senza pagare, l'abbonamento si annulla da sé (annullo a catena, ADR 0031) e la proposta
   è scaduta. Così l'acconto è parte di quanto pagato e il rimborso lo conta.
 - **Rinuncia dopo aver accettato**: è il recesso che esiste già (ADR 0018, parte 4). La percentuale di rimborso viene
-  dalla regola «Recesso» della stagione (tabella data → percentuale; di partenza alla Leone 100% fino al 31 luglio … 40%
+  dalla regola «Recesso» della stagione (tabella data → percentuale; di partenza nella società di riferimento 100% fino al 31 luglio … 40%
   fino al 31 dicembre, poi niente); la segreteria la corregge con una nota se ha «Cambiare l'importo proposto»; il
   rimborso va dove dice la regola (di base nel borsellino). L'iscrizione non ancora iniziata si toglie, il posto si
   libera per lo scorrimento.

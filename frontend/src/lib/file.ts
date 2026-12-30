@@ -19,7 +19,7 @@ export const PREFISSO_PREDEFINITO = 'gestionale';
 
 /**
  * Il prefisso dei file: la prima parola del nome della società, minuscola, senza accenti, solo `a-z` e `0-9`.
- * «Leone XIII Sport» → «leone», «Società Nuoto Rho» → «societa», vuoto o senza nome → «gestionale».
+ * «Corsia Sport» → «corsia», «Società Nuoto Rho» → «societa», vuoto o senza nome → «gestionale».
  */
 export function prefissoFile(nomeSocieta: string | null | undefined): string {
   const prima = (nomeSocieta ?? '').trim().split(/\s+/)[0] ?? '';
@@ -36,7 +36,7 @@ export function periodoFile(da: string, a?: string | null): string {
   return a < da ? `${a}_${da}` : `${da}_${a}`;
 }
 
-/** Il nome di un file della pagina: `nomeFile('incassi', '2026-11', 'csv')` → «leone-incassi-2026-11.csv» (prefisso dalla società). */
+/** Il nome di un file della pagina: `nomeFile('incassi', '2026-11', 'csv')` → «corsia-incassi-2026-11.csv» (prefisso dalla società). */
 export function nomeFile(pagina: string, periodo: string, ext: string, societa: string | null | undefined = ambiente.societa): string {
   return `${prefissoFile(societa)}-${pagina}-${periodo}.${ext.replace(/^\./, '')}`;
 }

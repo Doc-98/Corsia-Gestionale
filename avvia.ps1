@@ -104,7 +104,7 @@ function Docker-Acceso {
     return $false
 }
 
-Write-Host "Leone Gestionale · cartella del progetto: $progetto" -ForegroundColor White
+Write-Host "Corsia Gestionale · cartella del progetto: $progetto" -ForegroundColor White
 
 # --- Fermare tutto -------------------------------------------------------------------------------------------------
 if ($Ferma) {
@@ -155,7 +155,7 @@ if (Risponde $urlBackend) {
 } else {
     $profili = if ($Locale) { 'demo,locale' } else { 'demo' }
     if ($Locale -and -not (Test-Path (Join-Path $progetto 'backend\dati-locali'))) { Avviso 'Profilo «locale», ma la cartella backend\dati-locali non c''è: partiranno solo i dati demo' }
-    $processoBackend = Apri-Finestra 'Leone · backend' (Join-Path $progetto 'backend') ".\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=$profili'"
+    $processoBackend = Apri-Finestra 'Corsia · backend' (Join-Path $progetto 'backend') ".\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=$profili'"
     $finestre.backend = $processoBackend.Id
     Write-Host "  Avviato con i profili «$profili»; aspetto che sia pronto (la prima volta qualche minuto)" -NoNewline
     if (-not (Attendi $urlBackend 600 $processoBackend 'backend')) { Fine 'Il backend non risponde dopo 10 minuti: guarda la sua finestra.' }
@@ -179,7 +179,7 @@ if (-not (Test-Path $installate) -or (Get-Item -Force $lock).LastWriteTime -gt (
 if (Risponde $urlFrontend) {
     Ok 'È già acceso: lo lascio com''è'
 } else {
-    $processoFrontend = Apri-Finestra 'Leone · frontend' $cartellaFrontend 'npm run dev:telefono'  # anche nella rete locale: il QR della vetrina
+    $processoFrontend = Apri-Finestra 'Corsia · frontend' $cartellaFrontend 'npm run dev:telefono'  # anche nella rete locale: il QR della vetrina
     $finestre.frontend = $processoFrontend.Id
     Write-Host '  Aspetto che sia pronto' -NoNewline
     if (-not (Attendi $urlFrontend 90 $processoFrontend 'frontend')) { Fine 'Il frontend non risponde: guarda la sua finestra.' }
@@ -196,6 +196,6 @@ $finestre | ConvertTo-Json | Set-Content $fileFinestre
 
 # --- Fatto ----------------------------------------------------------------------------------------------------------
 Write-Host "`nLa demo è su $urlVetrina (il gestionale da solo: $urlFrontend)" -ForegroundColor Green
-Write-Host '  Account demo: segreteria@demo.leone, coordinatore@demo.leone, staff@demo.leone, admin@demo.leone · password demo1234'
+Write-Host '  Account demo: segreteria@demo.corsia, coordinatore@demo.corsia, staff@demo.corsia, admin@demo.corsia · password demo1234'
 Write-Host '  Per fermare tutto: .\avvia.ps1 -Ferma (o chiudi le finestre di backend e frontend)'
 if (-not $SenzaBrowser) { Start-Process $urlVetrina }

@@ -1,8 +1,8 @@
 -- Piano vasca demo con tutti i turni di tutti i corsi della pagina «Piscina» del sito della società (stagione
--- 2026-27): Acquababy, ambientamento, scuola nuoto, squali, Master Junior, Propaganda, corso ragazzi, corsi leoniani,
+-- 2026-27): Acquababy, ambientamento, scuola nuoto, squali, Master Junior, Propaganda, corso ragazzi, corsi scolastici,
 -- nuoto adulti, AquaFitness e nuoto libero. Sul sito mancano gli orari di Acquagol e del corso gestanti: non ci sono.
 -- Le corsie le ho assegnate io (un corso per corsia, la vasca grande a 6 corsie e il mercoledì a 5).
--- Istruttori: i responsabili indicati sul sito (Propaganda e corsi leoniani) più istruttori inventati.
+-- Istruttori: tutti inventati.
 -- Iscritti: tutti inventati. Chi era già iscritto resta nello stesso corso; i posti liberi si riempiono con persone
 -- nuove dell'età giusta, così nessun turno resta vuoto.
 
@@ -28,20 +28,20 @@ delete from fascia_oraria;
 delete from lezione;
 
 -- ── Istruttori ──────────────────────────────────────────────────────────────
--- 1110 e 1111 sono i responsabili indicati sul sito; gli altri sono inventati. Password: demo1234
+-- Tutti inventati. Password: demo1234
 insert into persona (id, nome, cognome, email) values
-    ('00000000-0000-0000-0000-000000001101', 'Silvia', 'Brambilla', 'silvia.brambilla@demo.leone'),
-    ('00000000-0000-0000-0000-000000001102', 'Federico', 'Mauri', 'federico.mauri@demo.leone'),
-    ('00000000-0000-0000-0000-000000001103', 'Valentina', 'Corti', 'valentina.corti@demo.leone'),
-    ('00000000-0000-0000-0000-000000001104', 'Stefano', 'Bonetti', 'stefano.bonetti@demo.leone'),
-    ('00000000-0000-0000-0000-000000001105', 'Laura', 'Pozzi', 'laura.pozzi@demo.leone'),
-    ('00000000-0000-0000-0000-000000001106', 'Michele', 'Arosio', 'michele.arosio@demo.leone'),
-    ('00000000-0000-0000-0000-000000001107', 'Francesca', 'Zanetti', 'francesca.zanetti@demo.leone'),
-    ('00000000-0000-0000-0000-000000001108', 'Roberto', 'Galbusera', 'roberto.galbusera@demo.leone'),
-    ('00000000-0000-0000-0000-000000001109', 'Ilaria', 'Vergani', 'ilaria.vergani@demo.leone'),
-    ('00000000-0000-0000-0000-000000001110', 'Gianpaolo', 'Bussolin', 'bussolin@demo.leone'),
-    ('00000000-0000-0000-0000-000000001111', 'Patrizia', 'De Donato', 'dedonato@demo.leone'),
-    ('00000000-0000-0000-0000-000000001112', 'Marco', 'Sironi', 'marco.sironi@demo.leone');
+    ('00000000-0000-0000-0000-000000001101', 'Silvia', 'Brambilla', 'silvia.brambilla@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001102', 'Federico', 'Mauri', 'federico.mauri@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001103', 'Valentina', 'Corti', 'valentina.corti@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001104', 'Stefano', 'Bonetti', 'stefano.bonetti@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001105', 'Laura', 'Pozzi', 'laura.pozzi@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001106', 'Michele', 'Arosio', 'michele.arosio@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001107', 'Francesca', 'Zanetti', 'francesca.zanetti@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001108', 'Roberto', 'Galbusera', 'roberto.galbusera@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001109', 'Ilaria', 'Vergani', 'ilaria.vergani@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001110', 'Giorgio', 'Tedeschi', 'giorgio.tedeschi@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001111', 'Carla', 'Montanari', 'carla.montanari@demo.corsia'),
+    ('00000000-0000-0000-0000-000000001112', 'Marco', 'Sironi', 'marco.sironi@demo.corsia');
 insert into account (id, persona_id, email, password_hash)
 select ('00000000-0000-0000-0000-00000000' || (1200 + n)::text)::uuid, ('00000000-0000-0000-0000-00000000' || (1100 + n)::text)::uuid,
        (select email from persona where id = ('00000000-0000-0000-0000-00000000' || (1100 + n)::text)::uuid),
@@ -82,9 +82,9 @@ insert into corso (id, impianto_id, nome, tipo, livello, eta_da, eta_a, istrutto
     ('00000000-0000-0000-0000-000000000628', '00000000-0000-0000-0000-0000000000b1', 'Ambientamento vasca piccola · 3 anni', 'ACQUATICITA', null, 3, 3, '00000000-0000-0000-0000-000000001109', '#BFE3E5'),
     ('00000000-0000-0000-0000-000000000629', '00000000-0000-0000-0000-0000000000b1', 'Propaganda · dai 13 anni', 'AGONISMO', 'Propaganda FIN', 13, 22, '00000000-0000-0000-0000-000000001110', '#16385A'),
     ('00000000-0000-0000-0000-000000000630', '00000000-0000-0000-0000-0000000000b1', 'Corso ragazzi · base e avanzato', 'SCUOLA_NUOTO', 'Medie e liceo', 11, 18, '00000000-0000-0000-0000-000000001104', '#4F6D7A'),
-    ('00000000-0000-0000-0000-000000000631', '00000000-0000-0000-0000-0000000000b1', 'Leoniani · infanzia', 'SCUOLA_NUOTO', 'Corsi leoniani', 3, 5, '00000000-0000-0000-0000-000000001111', '#C9A227'),
-    ('00000000-0000-0000-0000-000000000632', '00000000-0000-0000-0000-0000000000b1', 'Leoniani · primaria', 'SCUOLA_NUOTO', 'Corsi leoniani', 6, 10, '00000000-0000-0000-0000-000000001111', '#B08A1E'),
-    ('00000000-0000-0000-0000-000000000633', '00000000-0000-0000-0000-0000000000b1', 'Leoniani · secondaria', 'SCUOLA_NUOTO', 'Corsi leoniani', 11, 13, '00000000-0000-0000-0000-000000001111', '#8C6D14'),
+    ('00000000-0000-0000-0000-000000000631', '00000000-0000-0000-0000-0000000000b1', 'Scolastici · infanzia', 'SCUOLA_NUOTO', 'Corsi scolastici', 3, 5, '00000000-0000-0000-0000-000000001111', '#C9A227'),
+    ('00000000-0000-0000-0000-000000000632', '00000000-0000-0000-0000-0000000000b1', 'Scolastici · primaria', 'SCUOLA_NUOTO', 'Corsi scolastici', 6, 10, '00000000-0000-0000-0000-000000001111', '#B08A1E'),
+    ('00000000-0000-0000-0000-000000000633', '00000000-0000-0000-0000-0000000000b1', 'Scolastici · secondaria', 'SCUOLA_NUOTO', 'Corsi scolastici', 11, 13, '00000000-0000-0000-0000-000000001111', '#8C6D14'),
     ('00000000-0000-0000-0000-000000000634', '00000000-0000-0000-0000-0000000000b1', 'Adulti · Easy Master', 'MASTER', 'Adulti', 18, null, '00000000-0000-0000-0000-000000001107', '#7FB069'),
     ('00000000-0000-0000-0000-000000000635', '00000000-0000-0000-0000-0000000000b1', 'Adulti · intermedio', 'MASTER', 'Adulti', 18, null, '00000000-0000-0000-0000-000000001108', '#5C9A4B'),
     ('00000000-0000-0000-0000-000000000636', '00000000-0000-0000-0000-0000000000b1', 'Adulti · avanzato', 'MASTER', 'Adulti', 18, null, '00000000-0000-0000-0000-000000001112', '#3E7C35'),
@@ -148,7 +148,7 @@ insert into piano_sito values
     ('AF', '{1,2,4}', '13:25', '14:10', 'C1 C2'), ('NL', '{1,2,4}', '13:25', '14:25', 'C3 C4 C5 C6'),
     ('NL', '{3}', '13:25', '14:25', 'W1 W2 W3 W4 W5'),
     ('NL', '{5}', '12:00', '13:20', 'C3 C4 C5 C6'), ('AF', '{5}', '12:35', '13:20', 'C1 C2'),
-    -- corsi leoniani
+    -- corsi scolastici
     ('LP', '{1,2,4}', '16:10', '16:55', 'C1 C2'), ('LP', '{3}', '16:10', '16:55', 'W1 W2'),
     ('LI', '{1,3,5}', '16:10', '16:55', 'P'), ('LI', '{4}', '16:10', '16:55', 'C3'),
     ('LS', '{5}', '13:40', '14:25', 'C1'),
@@ -463,7 +463,7 @@ cross join stagione_corrente s
 where not exists (select 1 from abbonamento b where b.persona_id = i.persona_id and b.corso_id = l.corso_id)
 group by i.persona_id, l.corso_id, s.dal, s.al;
 
--- chi fa i corsi leoniani è un alunno dell'Istituto
+-- chi fa i corsi scolastici è un alunno dell'Istituto
 insert into appartenenza_gruppo (gruppo_id, persona_id, dal)
 select distinct '00000000-0000-0000-0000-000000000901'::uuid, i.persona_id, s.dal
 from iscrizione i join lezione l on l.id = i.lezione_id cross join stagione_corrente s
@@ -485,19 +485,19 @@ create temporary table stagioni_listino as
 select s.id, s.nome from stagione s where exists (select 1 from offerta o where o.stagione_id = s.id);
 insert into offerta (id, stagione_id, nome, tipo, riduzione_tardiva, ordine)
 select md5(s.nome || o.chiave)::uuid, s.id, o.nome, 'CORSO', true, o.ordine
-from stagioni_listino s, (values ('leoniani', 'Corsi leoniani', 15), ('adulti', 'Nuoto adulti', 45)) as o (chiave, nome, ordine);
+from stagioni_listino s, (values ('scolastici', 'Corsi scolastici', 15), ('adulti', 'Nuoto adulti', 45)) as o (chiave, nome, ordine);
 insert into offerta_corso (offerta_id, corso_id)
 select md5(s.nome || c.chiave)::uuid, c.corso::uuid
 from stagioni_listino s, (values
-    ('leoniani', '00000000-0000-0000-0000-000000000631'), ('leoniani', '00000000-0000-0000-0000-000000000632'),
-    ('leoniani', '00000000-0000-0000-0000-000000000633'),
+    ('scolastici', '00000000-0000-0000-0000-000000000631'), ('scolastici', '00000000-0000-0000-0000-000000000632'),
+    ('scolastici', '00000000-0000-0000-0000-000000000633'),
     ('adulti', '00000000-0000-0000-0000-000000000634'), ('adulti', '00000000-0000-0000-0000-000000000635'),
     ('adulti', '00000000-0000-0000-0000-000000000636'), ('adulti', '00000000-0000-0000-0000-000000000637')
 ) as c (chiave, corso);
 insert into offerta_prezzo (offerta_id, volte, gruppo_id, importo)
 select md5(s.nome || p.chiave)::uuid, p.volte, p.gruppo::uuid, p.importo
 from stagioni_listino s, (values
-    ('leoniani', 1, null, 510.00), ('leoniani', 1, '00000000-0000-0000-0000-000000000901', 460.00),
+    ('scolastici', 1, null, 510.00), ('scolastici', 1, '00000000-0000-0000-0000-000000000901', 460.00),
     ('adulti', 1, null, 520.00), ('adulti', 2, null, 795.00), ('adulti', 3, null, 950.00)
 ) as p (chiave, volte, gruppo, importo);
 

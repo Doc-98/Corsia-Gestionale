@@ -921,7 +921,7 @@ function leggiCookie(nome: string): string | undefined {
 
 // ── La cassa di questo computer ───────────────────────────────────────
 
-const CHIAVE_CASSA = 'leone:cassa';
+const CHIAVE_CASSA = 'corsia:cassa';
 
 /**
  * Con una cassa per postazione ogni computer dice di quale cassa è (ADR 0018, parte 11): la scelta resta su questo

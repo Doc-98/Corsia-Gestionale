@@ -11,10 +11,10 @@ import {
 } from './dispositivi';
 import { creaCatturaTastiera } from './lettoreScrivania';
 
-const CHIAVE_ATTIVO = 'leone:nfc-scrivania-attivo';
-const CHIAVE_ORDINE = 'leone:nfc-scrivania-ordine';
-const CHIAVE_LETTORE = 'leone:nfc-scrivania-lettore';
-const CHIAVE_TASTIERA = 'leone:nfc-tastiera-globale';
+const CHIAVE_ATTIVO = 'corsia:nfc-scrivania-attivo';
+const CHIAVE_ORDINE = 'corsia:nfc-scrivania-ordine';
+const CHIAVE_LETTORE = 'corsia:nfc-scrivania-lettore';
+const CHIAVE_TASTIERA = 'corsia:nfc-tastiera-globale';
 
 function leggiLocale(chiave: string): string | null {
   try {

@@ -1,4 +1,4 @@
-# Leone Gestionale – architettura
+# Corsia Gestionale – architettura
 
 Stato: 8 novembre 2026 · fasi 1 (turni dello staff) e 2 (piano vasca) completate, con versione PC e programma per Windows. Fase 3 in corso: tornello e banco, scheda cliente completa, scadenze e promemoria, liste d'attesa, telefono come lettore (ADR 0009–0017, 0021); dei pagamenti (ADR 0018) ci sono impostazioni, listino e regole, addebiti e incassi, borsellino, braccialetto, phon e docce (anche con i crediti sul braccialetto, ADR 0025) chi non paga, ricevute e cassa; mancano i rinnovi.
 
@@ -29,12 +29,12 @@ ClockWork (l'app personale per il foglio ore) resta un progetto separato e invar
 - **Lo sport è una dimensione, non un modulo**: ogni corso, spazio e mansione appartiene a un impianto
   e a una disciplina.
 - **Per qualsiasi società sportiva**: prezzi, sconti, stagioni, quote e regole sono impostazioni modificabili
-  dall'interno, non valori nel codice. I numeri della Leone XIII Sport servono solo come dati demo.
+  dall'interno, non valori nel codice. I numeri della società di riferimento servono solo come dati demo.
 - **Libertà per chi lo usa**: ogni automatismo che limita (blocchi, applicazione automatica di regole, solleciti) è
   un'opzione che si accende o si spegne, con i suoi tempi impostabili, e/o un permesso che si dà o no a un ruolo.
 - **Davanti a un bivio, tutte le strade**: quando le società possono lavorare in modi diversi (es. un pagamento unico
   per due fratelli o uno per ciascuno), il gestionale le prevede tutte e un'impostazione sceglie quale usare, compresa,
-  se ha senso, «si sceglie ogni volta». Non si costruisce solo il modo della Leone.
+  se ha senso, «si sceglie ogni volta». Non si costruisce solo il modo della società di riferimento.
 
 ## Architettura
 

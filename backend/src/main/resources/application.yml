@@ -1,6 +1,6 @@
 spring:
   application:
-    name: leone-gestionale
+    name: corsia-gestionale
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/gestionale}
     username: ${DB_USER:gestionale}
@@ -76,7 +76,7 @@ spring:
     ignore-migration-patterns: "*:missing"
 ---
 # Dataset ad alto volume (~8.000 anagrafiche clienti + 300 dipendenti staff, solo persone inventate)
-# per provare prestazioni e UX su volumi reali di Leone XIII Sport.
+# per provare prestazioni e UX su volumi realistici.
 # Si attiva insieme a «demo» (-Dspring-boot.run.profiles=demo,volume) oppure tramite scripts\carica-volume.ps1.
 # Con il solo profilo «demo» non viene caricato, lasciando veloci gli avvii rapidi e i test automatici.
 spring:

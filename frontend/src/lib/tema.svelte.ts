@@ -5,7 +5,7 @@
  */
 export type SceltaTema = 'sistema' | 'chiaro' | 'scuro';
 
-export const CHIAVE_TEMA = 'leone:tema';
+export const CHIAVE_TEMA = 'corsia:tema';
 const SCELTE: readonly SceltaTema[] = ['sistema', 'chiaro', 'scuro'];
 const QUERY = '(prefers-color-scheme: dark)';
 

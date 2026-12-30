@@ -605,7 +605,7 @@ describe('Vista Tessere', () => {
     expect(screen.getByText('spenta')).toBeTruthy();
     expect(screen.getByText('Nessuna postazione.')).toBeTruthy();
     expect(leggiPreferenza('vista-postazioni', 'x')).toBe('tessere');
-    expect(localStorage.getItem('leone:a1:vista-postazioni')).toBe('tessere');
+    expect(localStorage.getItem('corsia:a1:vista-postazioni')).toBe('tessere');
     expect(document.querySelector('.mini-btn, .x-btn')).toBeNull();
 
     cleanup();

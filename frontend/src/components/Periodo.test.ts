@@ -262,10 +262,10 @@ describe('BarraPagina', () => {
   it('titolo h1 e riga `sopra` facoltativa sopra il titolo', () => {
     monta();
     expect(screen.getByRole('heading', { level: 1, name: 'I miei turni' })).toBeTruthy();
-    expect(screen.queryByText('Leone XIII Sport')).toBeNull();
+    expect(screen.queryByText('Corsia Sport')).toBeNull();
     cleanup();
-    monta({ sopra: 'Leone XIII Sport' });
-    expect(prima(el('Leone XIII Sport'), screen.getByRole('heading', { level: 1 }))).toBe(true);
+    monta({ sopra: 'Corsia Sport' });
+    expect(prima(el('Corsia Sport'), screen.getByRole('heading', { level: 1 }))).toBe(true);
   });
 
   it('computer: titolo, periodo, vista, azioni; telefono: titolo e azioni sulla prima riga, periodo e vista sulla seconda', () => {

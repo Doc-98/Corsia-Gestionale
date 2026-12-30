@@ -8,7 +8,7 @@ select '00000000-0000-0000-0000-000000000d01'::uuid,
        'ATTIVO',
        'demo_token_hash_tablet_atrio_00000000000000000000000000000000001',
        now() - interval '14 days',
-       (select persona_id from account where email = 'admin@demo.leone'),
+       (select persona_id from account where email = 'admin@demo.corsia'),
        now() - interval '14 days' + interval '5 minutes',
        now() - interval '25 minutes'
 where not exists (select 1 from dispositivo_registrato where id = '00000000-0000-0000-0000-000000000d01'::uuid);
@@ -21,7 +21,7 @@ select '00000000-0000-0000-0000-000000000d02'::uuid,
        'ATTIVO',
        'demo_token_hash_pc_segreteria_0000000000000000000000000000000002',
        now() - interval '30 days',
-       (select persona_id from account where email = 'admin@demo.leone'),
+       (select persona_id from account where email = 'admin@demo.corsia'),
        now() - interval '30 days' + interval '3 minutes',
        now() - interval '1 hour'
 where not exists (select 1 from dispositivo_registrato where id = '00000000-0000-0000-0000-000000000d02'::uuid);
@@ -33,11 +33,11 @@ select '00000000-0000-0000-0000-000000000d03'::uuid,
        (select id from impianto where id = '00000000-0000-0000-0000-0000000000b1'::uuid),
        'REVOCATO',
        now() - interval '60 days',
-       (select persona_id from account where email = 'admin@demo.leone'),
+       (select persona_id from account where email = 'admin@demo.corsia'),
        now() - interval '60 days' + interval '10 minutes',
        now() - interval '15 days',
        now() - interval '14 days',
-       (select persona_id from account where email = 'admin@demo.leone'),
+       (select persona_id from account where email = 'admin@demo.corsia'),
        'Sostituito con nuovo tablet'
 where not exists (select 1 from dispositivo_registrato where id = '00000000-0000-0000-0000-000000000d03'::uuid);
 
@@ -45,35 +45,35 @@ where not exists (select 1 from dispositivo_registrato where id = '00000000-0000
 insert into consultazione_scheda (id, persona_id, consultata_da, istante, dispositivo_id, dispositivo_nome, livello)
 select '00000000-0000-0000-0000-000000000d11'::uuid,
        (select persona_id from braccialetto where codice = 'D0000001' limit 1),
-       (select persona_id from account where email = 'staff@demo.leone'),
+       (select persona_id from account where email = 'staff@demo.corsia'),
        now() - interval '25 minutes',
        '00000000-0000-0000-0000-000000000d01'::uuid,
        'Tablet atrio tornelli',
        'ESSENZIALE'
 where exists (select 1 from braccialetto where codice = 'D0000001')
-  and exists (select 1 from account where email = 'staff@demo.leone')
+  and exists (select 1 from account where email = 'staff@demo.corsia')
   and not exists (select 1 from consultazione_scheda where id = '00000000-0000-0000-0000-000000000d11'::uuid);
 
 insert into consultazione_scheda (id, persona_id, consultata_da, istante, dispositivo_id, dispositivo_nome, livello)
 select '00000000-0000-0000-0000-000000000d12'::uuid,
        (select persona_id from braccialetto where codice = 'D0000002' limit 1),
-       (select persona_id from account where email = 'segreteria@demo.leone'),
+       (select persona_id from account where email = 'segreteria@demo.corsia'),
        now() - interval '1 hour',
        '00000000-0000-0000-0000-000000000d02'::uuid,
        'PC segreteria 1',
        'COMPLETA'
 where exists (select 1 from braccialetto where codice = 'D0000002')
-  and exists (select 1 from account where email = 'segreteria@demo.leone')
+  and exists (select 1 from account where email = 'segreteria@demo.corsia')
   and not exists (select 1 from consultazione_scheda where id = '00000000-0000-0000-0000-000000000d12'::uuid);
 
 insert into consultazione_scheda (id, persona_id, consultata_da, istante, dispositivo_id, dispositivo_nome, livello)
 select '00000000-0000-0000-0000-000000000d13'::uuid,
        (select persona_id from braccialetto where codice = 'D0000003' limit 1),
-       (select persona_id from account where email = 'coordinatore@demo.leone'),
+       (select persona_id from account where email = 'coordinatore@demo.corsia'),
        now() - interval '15 days',
        '00000000-0000-0000-0000-000000000d03'::uuid,
        'Tablet vecchio spogliatoi',
        'ESSENZIALE'
 where exists (select 1 from braccialetto where codice = 'D0000003')
-  and exists (select 1 from account where email = 'coordinatore@demo.leone')
+  and exists (select 1 from account where email = 'coordinatore@demo.corsia')
   and not exists (select 1 from consultazione_scheda where id = '00000000-0000-0000-0000-000000000d13'::uuid);

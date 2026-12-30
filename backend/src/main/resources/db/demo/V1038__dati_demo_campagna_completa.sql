@@ -55,7 +55,7 @@ begin
         raise notice 'V1038: la campagna demo % non c''è (database senza i dati demo delle campagne): niente da completare.', camp;
         return;
     end if;
-    select persona_id into segr from account where lower(email) = 'segreteria@demo.leone';
+    select persona_id into segr from account where lower(email) = 'segreteria@demo.corsia';
     select prefisso into pref from campagna where id = camp;
     select s.dal into inizio_stagione from stagione s join campagna c on c.stagione_id = s.id where c.id = camp;
 

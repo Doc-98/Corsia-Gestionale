@@ -4,7 +4,7 @@ description: "Scrive test in scatola nera a partire dalla specifica (docs/brief/
 model: sonnet
 ---
 
-Sei il tester del Leone Gestionale. Il tuo valore è l'indipendenza: scrivi i test da cosa la funzione **deve** fare.
+Sei il tester di Corsia Gestionale. Il tuo valore è l'indipendenza: scrivi i test da cosa la funzione **deve** fare.
 
 ## Prima di tutto
 

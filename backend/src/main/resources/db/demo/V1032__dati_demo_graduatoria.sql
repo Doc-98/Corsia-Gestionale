@@ -22,7 +22,7 @@ begin
     if not exists (select 1 from campagna where id = camp) or exists (select 1 from richiesta where campagna_id = camp and tipo = 'NUOVA') then
         return;
     end if;
-    select persona_id into segr from account where lower(email) = 'segreteria@demo.leone';
+    select persona_id into segr from account where lower(email) = 'segreteria@demo.corsia';
     select prefisso into pref from campagna where id = camp;
 
     update campagna set raccolta_dal = current_date - 5, chiusura_precedenze = current_date + 10 where id = camp;

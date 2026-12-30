@@ -71,7 +71,7 @@ describe('App – la barra in basso', () => {
   });
 
   it('la pagina aperta è la voce corrente', async () => {
-    localStorage.setItem('leone:acc-1:barra', 'turni,richieste,ore,mio-account');
+    localStorage.setItem('corsia:acc-1:barra', 'turni,richieste,ore,mio-account');
     entra(utente(['STAFF']), '#/mio-account');
     render(App);
     await waitFor(() => expect(within(barra()).getByRole('link', { name: /Account/ })).toHaveAttribute('aria-current', 'page'));
@@ -140,7 +140,7 @@ describe('App – «Personalizza la barra»', () => {
     await userEvent.click(within(foglio).getByRole('button', { name: 'Salva la barra' }));
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Personalizza la barra' })).toBeNull());
     expect(vociBarra()).toEqual(['Turni', 'Richieste', 'Piano', 'Account', 'Altro']);
-    expect(localStorage.getItem('leone:acc-1:barra')).toBe('turni,richieste,piano,mio-account');
+    expect(localStorage.getItem('corsia:acc-1:barra')).toBe('turni,richieste,piano,mio-account');
     // il fuoco torna a «Altro»
     await waitFor(() => expect(within(barra()).getByRole('button', { name: /Altro/ })).toHaveFocus());
 
@@ -169,7 +169,7 @@ describe('App – «Personalizza la barra»', () => {
   });
 
   it('«Ripristina» e salva: torna alle predefinite e non resta niente di salvato', async () => {
-    localStorage.setItem('leone:acc-1:barra', 'ore,turni,piano,mio-account');
+    localStorage.setItem('corsia:acc-1:barra', 'ore,turni,piano,mio-account');
     entra(utente(['STAFF']));
     render(App);
     await waitFor(() => expect(vociBarra()).toEqual(['Ore', 'Turni', 'Piano', 'Account', 'Altro']));
@@ -177,7 +177,7 @@ describe('App – «Personalizza la barra»', () => {
     await userEvent.click(within(foglio).getByRole('button', { name: 'Ripristina' }));
     await userEvent.click(within(foglio).getByRole('button', { name: 'Salva la barra' }));
     await waitFor(() => expect(vociBarra()).toEqual(['Turni', 'Richieste', 'Ore', 'Piano', 'Altro']));
-    expect(localStorage.getItem('leone:acc-1:barra')).toBeNull();
+    expect(localStorage.getItem('corsia:acc-1:barra')).toBeNull();
   });
 });
 

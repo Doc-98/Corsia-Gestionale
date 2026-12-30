@@ -353,7 +353,7 @@
               <tr>
                 <th>Colonna nel CSV</th>
                 <th>Esempi dal file</th>
-                <th>Campo in Leone Gestionale</th>
+                <th>Campo in Corsia Gestionale</th>
                 <th>Stato</th>
               </tr>
             </thead>

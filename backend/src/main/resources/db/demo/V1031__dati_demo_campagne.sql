@@ -70,7 +70,7 @@ begin
     if not exists (select 1 from campagna where id = camp) or exists (select 1 from richiesta where campagna_id = camp) then
         return;
     end if;
-    select persona_id into segr from account where lower(email) = 'segreteria@demo.leone';
+    select persona_id into segr from account where lower(email) = 'segreteria@demo.corsia';
     select p.dal into dal_p from campagna c join periodo p on p.id = c.periodo_id where c.id = camp;
 
     for r in

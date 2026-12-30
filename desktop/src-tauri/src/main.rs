@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    leone_gestionale_lib::run()
+    corsia_gestionale_lib::run()
 }

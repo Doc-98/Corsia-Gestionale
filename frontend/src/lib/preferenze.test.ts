@@ -29,7 +29,7 @@ afterEach(() => {
 describe('preferenze', () => {
   it('ogni account ritrova le sue scelte', () => {
     salvaPreferenza('piano.vista', 'settimana');
-    expect(memoria.get('leone:acc-1:piano.vista')).toBe('settimana');
+    expect(memoria.get('corsia:acc-1:piano.vista')).toBe('settimana');
     expect(leggiPreferenza('piano.vista', 'giorno')).toBe('settimana');
     entraCome('acc-2');
     expect(leggiPreferenza('piano.vista', 'giorno')).toBe('giorno');
@@ -52,7 +52,7 @@ describe('preferenze', () => {
   it('prima di entrare le scelte sono dell\'«anonimo»', () => {
     sessione.utente = null;
     salvaPreferenza('tema', 'scuro');
-    expect(memoria.has('leone:anonimo:tema')).toBe(true);
+    expect(memoria.has('corsia:anonimo:tema')).toBe(true);
   });
 });
 
@@ -74,11 +74,11 @@ describe('clienti aperti di recente', () => {
   });
 
   it('dati rovinati nella memoria non rompono la pagina', () => {
-    memoria.set('leone:acc-1:clienti.recenti', '{non è json');
+    memoria.set('corsia:acc-1:clienti.recenti', '{non è json');
     expect(recenti()).toEqual([]);
-    memoria.set('leone:acc-1:clienti.recenti', JSON.stringify([{ id: 'ok', nome: 'A' }, null, { nome: 'senza id' }, 42]));
+    memoria.set('corsia:acc-1:clienti.recenti', JSON.stringify([{ id: 'ok', nome: 'A' }, null, { nome: 'senza id' }, 42]));
     expect(recenti().map((r) => r.id)).toEqual(['ok']);
-    memoria.set('leone:acc-1:clienti.recenti', JSON.stringify({ non: 'una lista' }));
+    memoria.set('corsia:acc-1:clienti.recenti', JSON.stringify({ non: 'una lista' }));
     expect(recenti()).toEqual([]);
   });
 });

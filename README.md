@@ -1,6 +1,6 @@
-# Leone Gestionale
+# Corsia Gestionale
 
-Gestionale per la società sportiva Leone XIII: si parte dalla piscina (turni dello staff, piano vasca,
+Gestionale per società sportive: si parte dalla piscina (turni dello staff, piano vasca,
 clienti e accessi ai tornelli), con una struttura pronta per altri sport.
 
 Architettura e decisioni: [`docs/architettura.md`](docs/architettura.md) · [`docs/adr/`](docs/adr/).
@@ -171,7 +171,7 @@ Lascia aperta anche questa finestra. Le modifiche al codice del frontend si vedo
 ### 5. Aprire il gestionale
 
 Apri http://localhost:5173 ed entra con uno degli account demo (vedi «Provare il gestionale», sotto), ad esempio
-`segreteria@demo.leone` con password `demo1234`.
+`segreteria@demo.corsia` con password `demo1234`.
 
 **La vetrina della demo** (ADR 0027) è su http://localhost:5173/demo.html, ed è quella che `avvia.cmd` apre da solo:
 si sceglie cosa provare (gestionale da computer o da telefono; l'app delle famiglie arriverà da telefono, tablet e
@@ -233,15 +233,14 @@ I test usano solo il profilo `demo`: i dati della cartella non entrano mai nei t
 
 ## Provare il gestionale (dati demo)
 
-Account demo (password `demo1234`): `admin@demo.leone`, `coordinatore@demo.leone`, `segreteria@demo.leone`,
-`staff@demo.leone` (Luca, spogliatoi), `giulia@demo.leone`, `marta@demo.leone`; istruttori come
-`federico.mauri@demo.leone` (Delfino Giallo) e `elena@demo.leone` (Acquababy, AquaFitness); lo staff degli spogliatoi
-come `ruggero.sala@demo.leone`. Sono persone inventate: nello sviluppo non si usano dati reali.
+Account demo (password `demo1234`): `admin@demo.corsia`, `coordinatore@demo.corsia`, `segreteria@demo.corsia`,
+`staff@demo.corsia` (Luca, spogliatoi), `giulia@demo.corsia`, `marta@demo.corsia`; istruttori come
+`federico.mauri@demo.corsia` (Delfino Giallo) e `elena@demo.corsia` (Acquababy, AquaFitness); lo staff degli spogliatoi
+come `ruggero.sala@demo.corsia`. Sono persone inventate: nello sviluppo non si usano dati reali.
 
-- **Piano vasca come sul sito**: tutti i turni di tutti i corsi della pagina «Piscina» della Leone XIII Sport (dall'Acquababy
-  all'AquaFitness, con nuoto adulti, corsi leoniani e nuoto libero), un corso per corsia, la vasca grande a 6 corsie e il
-  mercoledì a 5. Ogni turno ha i suoi iscritti inventati; gli istruttori sono inventati, tranne i responsabili indicati sul
-  sito per Propaganda e corsi leoniani.
+- **Piano vasca come sul sito**: tutti i turni di tutti i corsi della pagina «Piscina» di una società vera (dall'Acquababy
+  all'AquaFitness, con nuoto adulti, corsi scolastici e nuoto libero), un corso per corsia, la vasca grande a 6 corsie e il
+  mercoledì a 5. Ogni turno ha i suoi iscritti inventati; anche gli istruttori sono inventati.
 - **Staff degli spogliatoi** organizzato come il foglio turni vero (maschile a 3 postazioni, femminile a 2, piccoli fino
   a 6, atrio, domenica mattina), con persone inventate, un modello settimanale, turni scoperti e richieste aperte.
 
@@ -277,7 +276,7 @@ segna come sicuro una volta in Chrome. Passo passo:
 3. Sul telefono, in Chrome, apri `chrome://flags/#unsafely-treat-insecure-origin-as-secure`, scrivi nel riquadro
    l'indirizzo del punto 2 (es. `http://192.168.1.50:5173`), imposta **Enabled** e tocca **Relaunch**. Si fa una
    volta sola (finché non cambia l'indirizzo del PC).
-4. Apri quell'indirizzo, entra come `segreteria@demo.leone` e vai su «Tornello» → «Leggi i braccialetti con l'NFC».
+4. Apri quell'indirizzo, entra come `segreteria@demo.corsia` e vai su «Tornello» → «Leggi i braccialetti con l'NFC».
    Chrome chiede il permesso per l'NFC: consenti. Appoggia il braccialetto al retro del telefono.
 5. Un braccialetto nuovo risulta «sconosciuto» e il tornello mostra il suo codice. Per collegarlo a una persona demo:
    «Clienti» → cerca la persona → «Assegna un braccialetto…» → «Leggi con NFC» → appoggia il braccialetto → «Assegna il braccialetto». Da lì il
@@ -322,7 +321,7 @@ poi apre l'interfaccia servita da lì. Per questo:
 ### Installarlo (la prima volta)
 
 1. Apri la pagina dell'ultima versione: https://github.com/Doc-98/Corsia-Gestionale/releases/latest
-2. In «Assets» scarica il file `Leone.Gestionale_…_x64_it-IT.msi` e aprilo.
+2. In «Assets» scarica il file `Corsia.Gestionale_…_x64_it-IT.msi` e aprilo.
 3. Windows può mostrare «Windows ha protetto il PC» (il programma non ha ancora una firma digitale a pagamento): «Ulteriori
    informazioni» → «Esegui comunque». L'installazione chiede il permesso di amministratore.
 4. Al primo avvio il programma chiede l'**indirizzo del server**. In sviluppo, con backend e frontend avviati come sopra,
@@ -348,7 +347,7 @@ Gli aggiornamenti sono firmati: il programma installa solo versioni firmate con 
 privata e la sua password **non stanno nel repository** (la chiave pubblica è in `desktop/src-tauri/tauri.conf.json`).
 
 1. Su GitHub: repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
-2. Nome `TAURI_SIGNING_PRIVATE_KEY`, valore: tutto il contenuto del file della chiave privata (`leone-gestionale.key`).
+2. Nome `TAURI_SIGNING_PRIVATE_KEY`, valore: tutto il contenuto del file della chiave privata (`corsia-gestionale.key`).
 3. Nome `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, valore: la password della chiave.
 4. **Actions** → «Programma Windows» → **Run workflow** per pubblicare subito la prima versione.
 
@@ -403,7 +402,7 @@ il dettaglio è in `backend\target\surefire-reports\`. Dopo `verify`, quanta par
 rami delle condizioni, modulo per modulo) è in `backend\target\site\jacoco\index.html`.
 
 Come sono fatti: quasi tutti avviano l'applicazione intera con i dati demo e la provano dalle API, come farebbe il
-frontend. Estendono `ProvaApi`, che entra con gli account demo (`come("segreteria@demo.leone")`), legge il JSON e
+frontend. Estendono `ProvaApi`, che entra con gli account demo (`come("segreteria@demo.corsia")`), legge il JSON e
 crea risorse (`crea`, `creaId`); `ClientApi` è il piccolo browser che tiene i cookie e il token CSRF, e sa parlare
 anche come una macchina di phon e docce. Tutti usano la stessa configurazione (`@TestGestionale`), così Spring si
 avvia una volta sola. L'ora si ferma con `orologio.alle("2028-01-02T09:00")` e dopo ogni test torna quella vera; le
@@ -464,7 +463,7 @@ la CI su Windows.
 | POST | `/api/richieste/{id}/accetta` · `/rifiuta` · `/annulla` | collega / richiedente |
 | GET · POST | `/api/richieste` · `/{id}/approva` · `/{id}/respingi` | coordinatori |
 | GET | `/api/riepilogo/mio?mese=` | ore e compenso propri |
-| GET | `/api/riepilogo?mese=` · `/api/riepilogo/csv?mese=` | coordinatori; `/csv` si scarica come `<prefisso>-ore-riepilogo-AAAA-MM.csv` (es. `leone-ore-riepilogo-2026-11.csv`); i gruppi di mansioni eliminate compaiono con `eliminato: true` solo nei mesi in cui hanno turni, a chi vede tutti i gruppi dell'impianto; i totali dei mesi passati non cambiano. `senzaGruppi: boolean` (solo `/api/riepilogo`): chi ha smesso di coordinare l'ultima mansione di un impianto (eliminata, o tolta dai coordinatori) non è «direzione» e non vede nessuna ora di quell'impianto finché non torna coordinatore (eccetto chi ha RUOLI: direzione e admin); se questo vale per tutti i suoi impianti la risposta è vuota (niente 403) con `senzaGruppi: true` |
+| GET | `/api/riepilogo?mese=` · `/api/riepilogo/csv?mese=` | coordinatori; `/csv` si scarica come `<prefisso>-ore-riepilogo-AAAA-MM.csv` (es. `corsia-ore-riepilogo-2026-11.csv`); i gruppi di mansioni eliminate compaiono con `eliminato: true` solo nei mesi in cui hanno turni, a chi vede tutti i gruppi dell'impianto; i totali dei mesi passati non cambiano. `senzaGruppi: boolean` (solo `/api/riepilogo`): chi ha smesso di coordinare l'ultima mansione di un impianto (eliminata, o tolta dai coordinatori) non è «direzione» e non vede nessuna ora di quell'impianto finché non torna coordinatore (eccetto chi ha RUOLI: direzione e admin); se questo vale per tutti i suoi impianti la risposta è vuota (niente 403) con `senzaGruppi: true` |
 | GET | `/api/piano?da=&a=` | tutti: spazi e occorrenze del periodo (max due mesi), con stato e sovrapposizioni |
 | GET · POST · PUT | `/api/corsi` · `/{id}` · `/{id}/lezioni` | lettura per tutti, modifiche coordinatori |
 | POST | `/api/corsi/{id}/lezioni/gruppo` `{lezioni: [LezioneInput…]}` | coordinatori (come il turno singolo): da 1 a 7 turni dello stesso corso in una sola transazione, tutti o nessuno; risposta `{valore: [Lezione], avvisi}`; se uno non va, 400 su due righe che dice quale giorno e nessun turno è creato |
@@ -536,7 +535,7 @@ la CI su Windows.
 | GET · POST · PUT · DELETE | `/api/impostazioni/motivi-annullamento` · `/{id}` · `PUT /ordine` `{ids}` | le voci dei motivi (IMPOSTAZIONI): `{id, testo, ambiti[], conTesto, diSistema, ordine, attivo, eliminabile, motivoBlocco}`; corpo di creazione e modifica `{testo, ambiti, conTesto, attivo}` (in modifica i campi mancanti restano com'erano); il riordino risponde con l'elenco. Una voce si elimina sempre (gli annulli passati tengono la copia del testo, ADR 0030), tranne «Altro» di pagamento, addebito e ricevuta (`diSistema`: si rinomina soltanto): per quella 409 su due righe con `motivoBlocco` già pronto (per il resto si può spegnere o eliminare anche l'ultima voce di un ambito: per pagamento, addebito e ricevuta resta sempre acceso «Altro»; per gli ambiti facoltativi senza voci accese il foglio non chiede il motivo). `conTesto` non è ammesso con l'ambito `CERTIFICATO` |
 | GET · PUT | `/api/impostazioni/annullamenti` `{limitePagamenti}` | il limite di tempo per annullare un pagamento (IMPOSTAZIONI): `SEMPRE` (di partenza), `GIORNATA` (stesso giorno, Europe/Rome) o `CHIUSURA_CASSA` (finché la cassa non è chiusa); per gli addebiti non pagati `CHIUSURA_CASSA` vale «in giornata»; ricevute, certificati, tesseramenti e abbonamenti non hanno limite |
 | GET | `/api/annullamenti?dal=&al=&operatore=&tipo=` | l'elenco «Annullamenti» (permesso ANNULLAMENTI_ELENCO, «Vedere gli annullamenti»; 403 senza; non si registra come consultazione). Giorni compresi, Europe/Rome, di partenza oggi; al massimo 366 giorni (400 su due righe se `al` precede `dal` o il periodo è più lungo). `operatore` = id della persona che ha annullato; `tipo` = `PAGAMENTO`, `ADDEBITO`, `RICEVUTA`, `ABBONAMENTO`, `TESSERAMENTO`, `CERTIFICATO`, `SOSPENSIONE` (il tipo della riga: le ricevute annullate col loro pagamento stanno dentro la riga del pagamento). Risposta `{dal, al, righe[], operatori[{id, nome}]}` (gli operatori sono chi ha annullato nel periodo, senza guardare i filtri). Riga: `{id, quando, tipo, descrizione, importo, personaId, persona, daId, da, motivoVoce, motivoTesto, automatico, restituito, collegateTesto, collegate[]}`, dal più recente. `collegate` sono gli annulli a catena che la riga ha causato (ricevute di un pagamento, addebiti di un abbonamento o tesseramento; stessa forma, senza `collegate`) e `collegateTesto` li riassume («con 2 ricevute»). `restituito`: contanti restituiti dalla cassa di oggi, se il pagamento stava già in una chiusura. Un annullo a catena la cui causa non è un annullamento (il recesso chiude, non annulla) o è di un altro periodo è una riga a sé, con `automatico: true`. Abbonamenti, tesseramenti, certificati e sospensioni (e quello che hanno causato) si vedono solo a chi ha anche CLIENTI; il certificato non ha mai `motivoTesto` |
-| GET | `/api/annullamenti.csv?dal=&al=&operatore=&tipo=` | le stesse righe e gli stessi filtri in CSV per il foglio di calcolo (separatore `;`, virgola decimale, BOM UTF-8; nome del file `<prefisso>-incassi-annullamenti-AAAA-MM-GG[_AAAA-MM-GG].csv`, es. `leone-incassi-annullamenti-2026-11-01_2026-11-15.csv`, ADR 0034): `Quando;Operatore;Cosa;Descrizione;Persona;Importo €;Motivo;Testo del motivo;A catena;Contanti restituiti €`, una riga per riga dell'elenco (gli annulli a catena nella colonna «A catena»). Stesso permesso e stessa visibilità |
+| GET | `/api/annullamenti.csv?dal=&al=&operatore=&tipo=` | le stesse righe e gli stessi filtri in CSV per il foglio di calcolo (separatore `;`, virgola decimale, BOM UTF-8; nome del file `<prefisso>-incassi-annullamenti-AAAA-MM-GG[_AAAA-MM-GG].csv`, es. `corsia-incassi-annullamenti-2026-11-01_2026-11-15.csv`, ADR 0034): `Quando;Operatore;Cosa;Descrizione;Persona;Importo €;Motivo;Testo del motivo;A catena;Contanti restituiti €`, una riga per riga dell'elenco (gli annulli a catena nella colonna «A catena»). Stesso permesso e stessa visibilità |
 | GET · PUT · POST · DELETE | `/api/cassa` · `/impostazioni` · `/casse` · `/casse/{id}` · `PUT /casse/ordine` `{ids}` | la cassa e le casse (modifica: IMPOSTAZIONI); il riordino risponde con l'array delle casse; ogni cassa ha, per chi ha IMPOSTAZIONI, `eliminabile`, `motivoBlocco` e `sessioni` (chiusure nello storico); `DELETE /casse/{id}` → 204: una cassa si elimina anche con sessioni passate (le chiuse tengono il nome in `cassa_nome`; conti identici), si ferma solo per la principale, se è aperta o (una cassa per postazione) se ha pagamenti o uscite non annullati non ancora in una chiusura: 409 su due righe. Per una cassa eliminata `cassa` è il nome copiato e `cassaId` il vecchio id; `POST /sessioni/{id}/riapri` → 409, apri/movimenti/confronta/chiudi → 404. Contanti annullati dopo la chiusura (ADR 0031): i contanti escono dalla cassa di oggi come uscita di restituzione (`pagamentoId` = il pagamento annullato, «Contanti restituiti · pagamento del 12/11 annullato»; nessuna uscita se il pagamento era ancora nella sessione aperta, né per carte, bancomat e borsellino); la chiusura già fatta non cambia mai: il suo elenco mostra anche i pagamenti annullati dopo, con `annullatoDopo: true`, così elenco e totali combaciano; un pagamento misto annullato con restituzione, nella sessione aperta, riaperta o richiusa, conta solo per la parte in contanti (la carta o il bancomat sono stornati sul POS); `POST /sessioni/{id}/riapri` non tocca le restituzioni: il pagamento annullato resta tra le entrate della sessione riaperta e l'uscita resta dov'è (anche in un'altra cassa) |
 | POST | `/api/cassa/casse/{id}/movimenti` | PAGAMENTI. `{tipo: VERSAMENTO\|SPESA\|AGGIUNTA, importo, descrizione?, forza?}` → la sessione. Un versamento o una spesa che supera i contanti attesi in quel momento, senza `forza: true`, risponde 409 `{avviso: true, codice: "CASSA_OLTRE_ATTESI", detail}` (due righe) e non salva nulla, nemmeno la sessione che si sarebbe aperta da sola; con la conta alla cieca accesa l'avviso non c'è mai (si registra subito, la differenza emerge alla chiusura). Con `forza: true` si registra come prima; un'aggiunta non avvisa mai (ADR 0035) |
 | GET | `/api/borsellino/persone/{id}` | saldi (euro e crediti), movimenti, a chi si può trasferire |
@@ -556,7 +555,7 @@ la CI su Windows.
 | POST | `/api/clienti/{cosa}/{id}/annulla` `{motivoId?, testo?}` | `cosa` = `certificati`, `tesseramenti` o `abbonamenti` (CLIENTI, ADR 0031). Il corpo è facoltativo: senza, annulla comunque (con l'autore); un secondo annullo non cambia niente. `motivoId` è una voce di `GET /api/annullamenti/motivi?ambito=CERTIFICATO\|TESSERAMENTO\|ABBONAMENTO`; `testo` solo con «Altro»; **per i certificati un `testo` dà 400** (potrebbe contenere dati sulla salute). Annullare un tesseramento o un abbonamento annulla i suoi addebiti non pagati (automatici); con pagamenti registrati → 409 su due righe. Nella scheda (`GET /api/clienti/{id}`) le righe annullate stanno in `annullati`, dal più recente: `{tipo, id, dettaglio, corso, ingressi, dal, al, annullatoIl, annullatoDa, motivoVoce, motivoTesto}`; per gli abbonamenti `dettaglio` è `CORSO` o `CARNET`, `corso` è il nome del corso (se c'è: anche un carnet può essere legato a un corso) e `ingressi` gli ingressi del carnet; per certificati (`dettaglio` = tipo) e tesseramenti (`dettaglio` = stagione) `corso` e `ingressi` sono `null` |
 | POST · DELETE | `/api/clienti/certificati/{id}/non-valido` `{dal, perche}` | CLIENTI: il medico ha sospeso o revocato il certificato (`perche`: `SOSPESO` o `REVOCATO`, nessun testo) da `dal`: non è un annullamento, il certificato resta nello storico, vale fino al giorno prima e **non torna valido** (serve un certificato nuovo); tornello, scadenze e promemoria lo contano come scaduto. `DELETE` toglie lo stato segnato per errore. 400 se manca la data o la causa o se `dal` è prima del rilascio; 409 se il certificato è annullato o ha già lo stato. Nella scheda i certificati portano `nonValidoDal`, `nonValidoPerche`, `annullatoDa`, `motivoVoce`; tesseramenti e abbonamenti `annullatoDa`, `motivoVoce`, `motivoTesto` (`nonValidoDal` anche nel tornello) |
 | GET | `/api/foglio-ore/mio?mese=` | il proprio foglio ore (.xlsx) |
-| GET | `/api/foglio-ore/persone/{id}?mese=` · `/api/foglio-ore/tutti?mese=` · `/api/foglio-ore/voci` | coordinatori (.xlsx, .zip, colonne del modello); `/tutti` si scarica come `<prefisso>-ore-AAAA-MM.zip` (es. `leone-ore-2026-11.zip`), i `.xlsx` dentro e quelli di `/mio` e `/persone/{id}` tengono il nome del modello. Il prefisso è la prima parola del nome della società, minuscola e senza accenti (`gestionale` se manca; ADR 0034) |
+| GET | `/api/foglio-ore/persone/{id}?mese=` · `/api/foglio-ore/tutti?mese=` · `/api/foglio-ore/voci` | coordinatori (.xlsx, .zip, colonne del modello); `/tutti` si scarica come `<prefisso>-ore-AAAA-MM.zip` (es. `corsia-ore-2026-11.zip`), i `.xlsx` dentro e quelli di `/mio` e `/persone/{id}` tengono il nome del modello. Il prefisso è la prima parola del nome della società, minuscola e senza accenti (`gestionale` se manca; ADR 0034) |
 
 Le richieste che modificano dati devono rimandare il token CSRF nell'intestazione `X-XSRF-TOKEN`.
 Gli errori seguono il formato «problem details» (RFC 9457): 400 dati non validi, 403 permessi,

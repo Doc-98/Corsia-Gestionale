@@ -145,7 +145,7 @@ describe('SchedaEssenziale (Livello 2)', () => {
   it('mostra solo dati essenziali in sola lettura con tutori di emergenza', async () => {
     vi.restoreAllMocks();
     sessione.utente = {
-      accountId: 'a1', personaId: 'p0', email: 'staff@demo.leone', nome: 'Luca', cognome: 'Bianchi',
+      accountId: 'a1', personaId: 'p0', email: 'staff@demo.corsia', nome: 'Luca', cognome: 'Bianchi',
       ruoli: [{ ruolo: 'STAFF', impiantoId: null }], permessi: ['CLIENTI_ESSENZIALE'], admin: false,
       deveCambiarePassword: false,
       dispositivo: { id: 'd1', nome: 'Tablet atrio tornelli', postazione: 'Atrio', impiantoId: null },

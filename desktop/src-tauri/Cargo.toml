@@ -1,12 +1,12 @@
 [package]
-name = "leone-gestionale"
+name = "corsia-gestionale"
 version = "0.1.0"
-description = "Leone Gestionale per Windows"
+description = "Corsia Gestionale per Windows"
 edition = "2021"
 publish = false
 
 [lib]
-name = "leone_gestionale_lib"
+name = "corsia_gestionale_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

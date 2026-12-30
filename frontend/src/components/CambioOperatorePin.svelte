@@ -223,7 +223,7 @@
     {societa}
     titolo="Cambio operatore."
     testo="Questo dispositivo è registrato per la società: scegli il tuo nome e digita il PIN da 4 a 6 cifre per riprendere il turno."
-    piede={dati ? `${dati.dispositivo.nome}${dati.bloccoInattivitaMinuti > 0 ? ` · blocco automatico dopo ${dati.bloccoInattivitaMinuti} min` : ''}` : 'Leone Gestionale'}
+    piede={dati ? `${dati.dispositivo.nome}${dati.bloccoInattivitaMinuti > 0 ? ` · blocco automatico dopo ${dati.bloccoInattivitaMinuti} min` : ''}` : 'Corsia Gestionale'}
   >
     <h1 class="titolo-pin">Chi accede?</h1>
     <div class="card corpo-pin">

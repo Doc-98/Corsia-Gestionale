@@ -4,7 +4,7 @@ Stato: accettata · 2026-12-14
 
 ## Contesto
 
-Una società sportiva che passa a Leone Gestionale (es. da TeamSystem Wellness o da fogli Excel) ha bisogno di portare nel sistema l'anagrafica dei clienti insieme ai braccialetti, ai certificati medici e ai tesseramenti della stagione in corso, senza riscrivere centinaia di schede a mano.
+Una società sportiva che passa a Corsia Gestionale (es. da TeamSystem Wellness o da fogli Excel) ha bisogno di portare nel sistema l'anagrafica dei clienti insieme ai braccialetti, ai certificati medici e ai tesseramenti della stagione in corso, senza riscrivere centinaia di schede a mano.
 I file CSV esportati da gestionali diversi (o da report diversi dello stesso gestionale) non hanno mai intestazioni fisse, possono usare separatore `;` o `,`, codifica UTF-8 o Windows-1252 (Excel italiano), date `GG/MM/AAAA` o `AAAA-MM-GG` e seriali dei braccialetti in decimale a 10 cifre oppure in esadecimale (ADR 0004).
 
 Allo stesso tempo:
@@ -17,7 +17,7 @@ Allo stesso tempo:
 
 ### 1. Modulo Spring Modulith dedicato (`importazione`)
 
-Nasce il modulo `it.leonexiii.gestionale.importazione`, senza nuove migrazioni di database e senza dipendenze inverse: nessun altro modulo dipende da `importazione`.
+Nasce il modulo `it.corsia.gestionale.importazione`, senza nuove migrazioni di database e senza dipendenze inverse: nessun altro modulo dipende da `importazione`.
 `importazione` interagisce con gli altri moduli solo attraverso le loro facciate pubbliche:
 - `identita.Persone` (ricerca per codice fiscale o nome+cognome+data di nascita, creazione persona, aggiornamento anagrafica e contatti);
 - `accessi.Braccialetti` (normalizzazione codice, controllo titolare, assegnazione senza cauzione automatica);

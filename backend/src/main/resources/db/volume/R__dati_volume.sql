@@ -149,7 +149,7 @@ BEGIN
         CASE
             WHEN i BETWEEN 3201 AND 6400 THEN NULL
             WHEN (i % 25) = 0 THEN NULL  -- ~4% senza email per testare avvisi/telefonate
-            ELSE 'cliente.' || lpad(i::text, 5, '0') || '@volume.leone.test'
+            ELSE 'cliente.' || lpad(i::text, 5, '0') || '@volume.corsia.test'
         END AS email,
         CASE
             WHEN i BETWEEN 3201 AND 6400 THEN NULL
@@ -211,7 +211,7 @@ BEGIN
         CASE WHEN (i % 2) = 0 THEN 'F' ELSE 'M' END AS sesso,
         'Milano',
         'VOLS' || lpad(i::text, 12, '0'),
-        'staff.' || lpad(i::text, 3, '0') || '@volume.leone.test',
+        'staff.' || lpad(i::text, 3, '0') || '@volume.corsia.test',
         '300 ' || lpad((9000000 + i)::text, 7, '0'),
         'Milano', 'MI', 'Italia',
         now() - ((i % 700) * interval '1 day')
@@ -221,7 +221,7 @@ BEGIN
     SELECT
         ('c1000000-0000-4000-8000-' || lpad(i::text, 12, '0'))::uuid,
         ('c0000000-0000-4000-8000-' || lpad(i::text, 12, '0'))::uuid,
-        'staff.' || lpad(i::text, 3, '0') || '@volume.leone.test',
+        'staff.' || lpad(i::text, 3, '0') || '@volume.corsia.test',
         v_hash_demo,
         (i NOT BETWEEN 236 AND 250),
         false,

@@ -38,8 +38,8 @@ describe('dispositiviRegistrati', () => {
   });
 
   it('costruisce e legge il link di abbinamento dall hash', () => {
-    const url = urlAbbinamento('k7m4p9x2', 'https://demo.leone/');
-    expect(url).toBe('https://demo.leone/#/registra-dispositivo?codice=K7M4-P9X2');
+    const url = urlAbbinamento('k7m4p9x2', 'https://demo.corsia/');
+    expect(url).toBe('https://demo.corsia/#/registra-dispositivo?codice=K7M4-P9X2');
     expect(leggiCodiceDaHash('#/registra-dispositivo?codice=k7m4p9x2')).toBe('K7M4-P9X2');
     expect(leggiCodiceDaHash('#/mio-account?abbina=a2b3-c4d5')).toBe('A2B3-C4D5');
     expect(leggiCodiceDaHash('#/mio-account')).toBe('');

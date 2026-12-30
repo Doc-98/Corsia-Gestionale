@@ -1,4 +1,4 @@
-//! Leone Gestionale per Windows.
+//! Corsia Gestionale per Windows.
 //!
 //! Il programma è una finestra sul server della società: all'avvio mostra una pagina inclusa nel programma
 //! (`avvio/index.html`) che controlla il server salvato e poi apre l'interfaccia servita da lì. Così sessione e
@@ -37,9 +37,9 @@ fn leggi(app: &AppHandle) -> Impostazioni {
         .unwrap_or_default()
 }
 
-/// «https://gestionale.leone.local/qualcosa» → «https://gestionale.leone.local»; solo http e https.
+/// «https://gestionale.corsia.local/qualcosa» → «https://gestionale.corsia.local»; solo http e https.
 fn origine(indirizzo: &str) -> Result<Url, String> {
-    let mut url = Url::parse(indirizzo.trim()).map_err(|_| "Indirizzo non valido: es. https://gestionale.leone.local".to_string())?;
+    let mut url = Url::parse(indirizzo.trim()).map_err(|_| "Indirizzo non valido: es. https://gestionale.corsia.local".to_string())?;
     if url.scheme() != "https" && url.scheme() != "http" {
         return Err("L'indirizzo deve iniziare con https:// (o http:// in rete interna).".into());
     }
@@ -196,5 +196,5 @@ pub fn run() {
             ferma_lettore_nfc
         ])
         .run(tauri::generate_context!())
-        .expect("errore all'avvio di Leone Gestionale");
+        .expect("errore all'avvio di Corsia Gestionale");
 }

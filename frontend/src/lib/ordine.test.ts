@@ -136,11 +136,11 @@ describe('preferenza per account', () => {
     const o = creaOrdine('prova', colonne, { colonna: 'persona' });
     expect(memoria.size).toBe(0); // il predefinito non si salva da solo
     o.tocca('importo');
-    expect(memoria.get('leone:acc-1:ordine.prova')).toBe('importo:su');
+    expect(memoria.get('corsia:acc-1:ordine.prova')).toBe('importo:su');
     o.tocca('importo');
-    expect(memoria.get('leone:acc-1:ordine.prova')).toBe('importo:giu');
+    expect(memoria.get('corsia:acc-1:ordine.prova')).toBe('importo:giu');
     o.imposta('quando', 'su');
-    expect(memoria.get('leone:acc-1:ordine.prova')).toBe('quando:su');
+    expect(memoria.get('corsia:acc-1:ordine.prova')).toBe('quando:su');
   });
   it('la volta dopo si riparte dalla scelta salvata', () => {
     creaOrdine('prova', colonne, { colonna: 'persona' }).tocca('quando');
@@ -155,7 +155,7 @@ describe('preferenza per account', () => {
   });
   it('un valore sconosciuto torna al predefinito: colonna che non c\'è, verso strano, testo rotto', () => {
     for (const v of ['vecchia:su', 'importo:storto', 'importo', '', ':su', 'importo:']) {
-      memoria.set('leone:acc-1:ordine.prova', v);
+      memoria.set('corsia:acc-1:ordine.prova', v);
       const o = creaOrdine('prova', colonne, { colonna: 'persona' });
       expect([o.colonna, o.verso], `«${v}»`).toEqual(['persona', 'su']);
     }
@@ -172,29 +172,29 @@ describe('una preferenza di prima (vecchia chiave)', () => {
   const vecchia = { chiave: 'prova.ordine', traduci: (v: string) => (v === 'soldi' ? { colonna: 'importo', verso: 'giu' as const } : v === 'ignoto' ? { colonna: 'non-c-e', verso: 'su' as const } : null) };
 
   it('si legge una volta: si traduce in quella nuova e si toglie', () => {
-    memoria.set('leone:acc-1:prova.ordine', 'soldi');
+    memoria.set('corsia:acc-1:prova.ordine', 'soldi');
     const o = creaOrdine('prova', colonne, { colonna: 'persona' }, vecchia);
     expect([o.colonna, o.verso]).toEqual(['importo', 'giu']);
-    expect(memoria.get('leone:acc-1:ordine.prova')).toBe('importo:giu');
-    expect(memoria.has('leone:acc-1:prova.ordine')).toBe(false);
+    expect(memoria.get('corsia:acc-1:ordine.prova')).toBe('importo:giu');
+    expect(memoria.has('corsia:acc-1:prova.ordine')).toBe(false);
     // la volta dopo c'è solo la nuova
     expect(creaOrdine('prova', colonne, { colonna: 'persona' }, vecchia).colonna).toBe('importo');
   });
   it('se la scelta nuova c\'è già, vale quella e la vecchia si toglie lo stesso', () => {
-    memoria.set('leone:acc-1:prova.ordine', 'soldi');
-    memoria.set('leone:acc-1:ordine.prova', 'quando:su');
+    memoria.set('corsia:acc-1:prova.ordine', 'soldi');
+    memoria.set('corsia:acc-1:ordine.prova', 'quando:su');
     const o = creaOrdine('prova', colonne, { colonna: 'persona' }, vecchia);
     expect([o.colonna, o.verso]).toEqual(['quando', 'su']);
-    expect(memoria.has('leone:acc-1:prova.ordine')).toBe(false);
+    expect(memoria.has('corsia:acc-1:prova.ordine')).toBe(false);
   });
   it('un valore che non si capisce, o che porta a una colonna che non c\'è, vale il predefinito', () => {
     for (const v of ['boh', 'ignoto']) {
       memoria.clear();
-      memoria.set('leone:acc-1:prova.ordine', v);
+      memoria.set('corsia:acc-1:prova.ordine', v);
       const o = creaOrdine('prova', colonne, { colonna: 'persona' }, vecchia);
       expect([o.colonna, o.verso], v).toEqual(['persona', 'su']);
-      expect(memoria.has('leone:acc-1:ordine.prova')).toBe(false);
-      expect(memoria.has('leone:acc-1:prova.ordine')).toBe(false);
+      expect(memoria.has('corsia:acc-1:ordine.prova')).toBe(false);
+      expect(memoria.has('corsia:acc-1:prova.ordine')).toBe(false);
     }
   });
   it('senza la vecchia scelta non cambia niente', () => {

@@ -6,7 +6,7 @@
 
 Le impostazioni erano cresciute una pagina alla volta (società, listino con le regole di prezzo, borsellino, servizi,
 tariffe, account, ruoli…) e non si trovava più dove stesse una cosa. Dal mockup «Impostazioni» (novembre 2026) è uscito
-un riordino con poche regole che valgono per tutte le pagine. Il gestionale resta generico: ogni scelta che a Leone XIII
+un riordino con poche regole che valgono per tutte le pagine. Il gestionale resta generico: ogni scelta che nella società di riferimento
 serve in un modo (2 rate, rimborso nel borsellino, credito di sospensione su tutte le settimane) è un'impostazione.
 
 ## Decisione
@@ -61,7 +61,7 @@ serve in un modo (2 rate, rimborso nel borsellino, credito di sospensione su tut
   apre a richiesta. Eliminando un ruolo assegnato si può dare un altro ruolo, nello stesso impianto, a chi lo aveva; i
   ruoli predefiniti non si eliminano. *Lotto 5:* eliminare un ruolo con persone apre la finestra di «eliminazione pesante» con la tendina «al suo posto» (ADR 0030); non si elimina un ruolo se chi elimina perderebbe «Ruoli e permessi» (auto-blocco). Dove vale un ruolo si dice «in tutti gli impianti» o «solo nell'impianto X».
 - **Aspetto.** Il tema (chiaro, scuro o come il sistema) è una scelta di chi usa il dispositivo, non della società:
-  la pagina «Aspetto» la vede chiunque, la scelta vale subito e resta nel browser (`leone:tema`, letta da index.html
+  la pagina «Aspetto» la vede chiunque, la scelta vale subito e resta nel browser (`corsia:tema`, letta da index.html
   prima del primo disegno, anche nella pagina di accesso). Con «Come il sistema» il tema segue il dispositivo anche
   mentre il gestionale è aperto.
 - **Ore da coprire.** Ogni postazione può dire quante ore a settimana va coperta (V24, facoltativo). Nelle impostazioni
