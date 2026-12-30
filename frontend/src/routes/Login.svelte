@@ -30,10 +30,10 @@
   const ora = new Date().getHours();
   const saluto = ora < 13 ? 'Buongiorno.' : ora < 18 ? 'Buon pomeriggio.' : 'Buonasera.';
   const DEMO = [
-    { nome: 'Segreteria', email: 'segreteria@demo.leone' },
-    { nome: 'Coordinatore', email: 'coordinatore@demo.leone' },
-    { nome: 'Staff', email: 'staff@demo.leone' },
-    { nome: 'Admin', email: 'admin@demo.leone' },
+    { nome: 'Segreteria', email: 'segreteria@demo.corsia' },
+    { nome: 'Coordinatore', email: 'coordinatore@demo.corsia' },
+    { nome: 'Staff', email: 'staff@demo.corsia' },
+    { nome: 'Admin', email: 'admin@demo.corsia' },
   ];
 
   async function entra(e: SubmitEvent) {
@@ -57,7 +57,7 @@
 </script>
 
 <Accesso societa={ambiente?.societa} titolo={saluto} testo="Piscina, accessi, staff e pagamenti, nello stesso posto. Entra con l'email e la password che ti ha dato la segreteria."
-  piede={versione ? `Leone Gestionale · programma per Windows, versione ${versione}` : 'Leone Gestionale'}>
+  piede={versione ? `Corsia Gestionale · programma per Windows, versione ${versione}` : 'Corsia Gestionale'}>
   <h1 class="titolo">Accedi</h1>
   <form class="card modulo" onsubmit={entra}>
     {#if errore === 'credenziali'}

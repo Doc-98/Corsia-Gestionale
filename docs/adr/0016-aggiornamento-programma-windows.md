@@ -8,7 +8,7 @@ a mano su ogni computer. Con più postazioni in società non è sostenibile.
 **Decisione.**
 
 - **Updater di Tauri** (`tauri-plugin-updater`): il programma legge
-  `https://github.com/Doc-98/leone-gestionale/releases/latest/download/latest.json` e, se la versione è più alta,
+  `https://github.com/Doc-98/Corsia-Gestionale/releases/latest/download/latest.json` e, se la versione è più alta,
   scarica l'installer `.msi`, lo installa (modalità «passive»: si vede l'avanzamento, Windows chiede il permesso di
   amministratore) e si riapre.
 - **Pubblicazione dalla CI**: a ogni modifica di `desktop/` su `main` il workflow «Programma Windows» costruisce su
@@ -33,3 +33,7 @@ a mano su ogni computer. Con più postazioni in società non è sostenibile.
   pagamento si valuterà per la produzione.
 - Se in società i PC non escono su internet, `latest.json` e gli installer si potranno servire dal server del
   gestionale (basta cambiare l'indirizzo nell'updater).
+- Il programma si chiamava con un altro nome fino alla 0.2.5. Windows riconosce l'installer `.msi` dall'`upgradeCode`, che di
+  norma Tauri ricava dal nome: in `tauri.conf.json` è fissato a quello di prima, così la versione nuova sostituisce la
+  vecchia invece di affiancarla. **Non va cambiato.** L'`identifier` invece è nuovo: al primo avvio dopo l'aggiornamento il
+  programma chiede di nuovo l'indirizzo del server e l'accesso.

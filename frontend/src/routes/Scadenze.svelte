@@ -171,7 +171,7 @@
     if (await carica()) msg = { dove: vista === 'calendario' ? 'dettaglio' : 'pagina', tipo, testo: righe.join('\n') };
   }
 
-  /** L'elenco mostrato in CSV (per le telefonate, o per Excel): `leone-scadenze-<oggi>.csv`, nome e formato di `lib/file.ts`. */
+  /** L'elenco mostrato in CSV (per le telefonate, o per Excel): `corsia-scadenze-<oggi>.csv`, nome e formato di `lib/file.ts`. */
   function scarica() {
     const righe = [['Cognome', 'Nome', 'Età', 'Cosa', 'Scadenza', 'Email', 'Ultimo promemoria']];
     for (const v of filtrate)

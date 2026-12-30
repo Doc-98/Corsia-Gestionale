@@ -48,7 +48,7 @@ describe('dove il lettore simulato tiene le memorie', () => {
     const memoria = new Map<string, string>();
     vi.stubGlobal('localStorage', { getItem: (k: string) => memoria.get(k) ?? null, setItem: (k: string, v: string) => memoria.set(k, v) });
     depositoLocale.scrivi('AA000001', { 4: 'ff'.repeat(16) });
-    expect(JSON.parse(memoria.get('leone:chip-simulato:AA000001')!)).toEqual({ 4: 'ff'.repeat(16) });
+    expect(JSON.parse(memoria.get('corsia:chip-simulato:AA000001')!)).toEqual({ 4: 'ff'.repeat(16) });
     expect(depositoLocale.leggi('AA000001')).toEqual({ 4: 'ff'.repeat(16) });
     expect(depositoLocale.leggi('AA000002')).toBeNull();
   });

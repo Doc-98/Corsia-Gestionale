@@ -23,7 +23,7 @@ describe('scarica', () => {
 
 describe('prefissoFile (ADR 0034)', () => {
   it('prende la prima parola, minuscola', () => {
-    expect(prefissoFile('Leone XIII Sport')).toBe('leone');
+    expect(prefissoFile('Corsia Sport')).toBe('corsia');
   });
   it('toglie gli accenti', () => {
     expect(prefissoFile('Società Nuoto Rho')).toBe('societa');
@@ -68,11 +68,11 @@ describe('periodoFile', () => {
 
 describe('nomeFile', () => {
   it('i casi del contratto', () => {
-    expect(nomeFile('incassi', '2026-11', 'csv', 'Leone XIII Sport')).toBe('leone-incassi-2026-11.csv');
-    expect(nomeFile('incassi-chiusure', periodoFile('2026-11-01', '2026-11-15'), 'csv', 'Leone XIII Sport')).toBe('leone-incassi-chiusure-2026-11-01_2026-11-15.csv');
-    expect(nomeFile('scadenze', '2026-12-05', 'csv', 'Leone XIII Sport')).toBe('leone-scadenze-2026-12-05.csv');
-    expect(nomeFile('ore', '2026-11', 'zip', 'Leone XIII Sport')).toBe('leone-ore-2026-11.zip');
-    expect(nomeFile('ore-riepilogo', '2026-11', '.csv', 'Leone XIII Sport')).toBe('leone-ore-riepilogo-2026-11.csv');
+    expect(nomeFile('incassi', '2026-11', 'csv', 'Corsia Sport')).toBe('corsia-incassi-2026-11.csv');
+    expect(nomeFile('incassi-chiusure', periodoFile('2026-11-01', '2026-11-15'), 'csv', 'Corsia Sport')).toBe('corsia-incassi-chiusure-2026-11-01_2026-11-15.csv');
+    expect(nomeFile('scadenze', '2026-12-05', 'csv', 'Corsia Sport')).toBe('corsia-scadenze-2026-12-05.csv');
+    expect(nomeFile('ore', '2026-11', 'zip', 'Corsia Sport')).toBe('corsia-ore-2026-11.zip');
+    expect(nomeFile('ore-riepilogo', '2026-11', '.csv', 'Corsia Sport')).toBe('corsia-ore-riepilogo-2026-11.csv');
   });
   it('senza società usa «gestionale»', () => {
     expect(nomeFile('incassi', '2026-11-05', 'csv', '')).toBe('gestionale-incassi-2026-11-05.csv');
@@ -111,8 +111,8 @@ describe('scaricaTesto', () => {
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
       visti.push({ href: this.getAttribute('href'), download: this.getAttribute('download') });
     });
-    scaricaTesto('leone-incassi-2026-11.csv', testoCsv([['a']]));
-    expect(visti).toEqual([{ href: 'blob:prova', download: 'leone-incassi-2026-11.csv' }]);
+    scaricaTesto('corsia-incassi-2026-11.csv', testoCsv([['a']]));
+    expect(visti).toEqual([{ href: 'blob:prova', download: 'corsia-incassi-2026-11.csv' }]);
     const blob = (creato.mock.calls[0] as unknown as [Blob])[0];
     expect(blob.type).toBe('text/csv;charset=utf-8');
     // Blob.text() toglie il BOM: si guardano i byte (EF BB BF, poi «"a"»)

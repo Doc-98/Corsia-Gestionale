@@ -5,7 +5,7 @@
  */
 export type SceltaDensita = 'comoda' | 'compatta';
 
-export const CHIAVE_DENSITA = 'leone:densita';
+export const CHIAVE_DENSITA = 'corsia:densita';
 
 function leggi(): SceltaDensita {
   try {

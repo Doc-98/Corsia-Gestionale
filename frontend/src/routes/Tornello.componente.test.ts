@@ -219,7 +219,7 @@ describe('Tornello – controllo, azioni, pillole e telefono', () => {
     });
 
     it('vista «Righe»: il rimedio è lo stesso pulsante', async () => {
-      localStorage.setItem('leone:a1:tornello.sistemare', 'righe');
+      localStorage.setItem('corsia:a1:tornello.sistemare', 'righe');
       vi.spyOn(api, 'giornataBanco').mockResolvedValue(giornataPiena());
       render(Tornello);
       const rimedio = await screen.findByRole('link', { name: 'Fai pagare' });
@@ -233,7 +233,7 @@ describe('Tornello – controllo, azioni, pillole e telefono', () => {
     const viste = ['tessere', 'tabella', 'tempo'];
     for (const v of viste) {
       it(`vista «${v}»: il golden pass è sempre .pill.oro, mai le forme locali`, async () => {
-        localStorage.setItem('leone:a1:tornello.passaggi', v);
+        localStorage.setItem('corsia:a1:tornello.passaggi', v);
         vi.spyOn(api, 'giornataBanco').mockResolvedValue(giornataPiena());
         render(Tornello);
         await screen.findByText('Entrati oggi');
@@ -244,7 +244,7 @@ describe('Tornello – controllo, azioni, pillole e telefono', () => {
     }
 
     it('tabella: l\'esito è una .pill globale (verde per le entrate)', async () => {
-      localStorage.setItem('leone:a1:tornello.passaggi', 'tabella');
+      localStorage.setItem('corsia:a1:tornello.passaggi', 'tabella');
       vi.spyOn(api, 'giornataBanco').mockResolvedValue(giornataPiena());
       render(Tornello);
       await screen.findByText('Entrati oggi');
@@ -314,7 +314,7 @@ describe('Tornello – controllo, azioni, pillole e telefono', () => {
     const viste: [string, string][] = [['tessere', '.tessera'], ['tabella', '.riga'], ['corsi', '.persona'], ['tempo', '.q-btn']];
     for (const [v, sel] of viste) {
       it(`passaggi «${v}»: un clic sul rosso lo segna \`.scelto\` (e solo lui)`, async () => {
-        localStorage.setItem('leone:a1:tornello.passaggi', v);
+        localStorage.setItem('corsia:a1:tornello.passaggi', v);
         vi.spyOn(api, 'giornataBanco').mockResolvedValue(conRosso());
         render(Tornello);
         await screen.findByText('Entrati oggi');
@@ -334,8 +334,8 @@ describe('Tornello – controllo, azioni, pillole e telefono', () => {
     const sistemare: [string, string][] = [['schede', '.scheda'], ['righe', '.riga'], ['pillole', '.pillola'], ['motivi', '.riga-da-sistemare']];
     for (const [v, sel] of sistemare) {
       it(`«Da sistemare» «${v}»: l'esito riaperto è \`.scelto\` sull'elemento di quella persona`, async () => {
-        localStorage.setItem('leone:a1:tornello.sistemare', v);
-        localStorage.setItem('leone:a1:tornello.passaggi', 'tessere');
+        localStorage.setItem('corsia:a1:tornello.sistemare', v);
+        localStorage.setItem('corsia:a1:tornello.passaggi', 'tessere');
         vi.spyOn(api, 'giornataBanco').mockResolvedValue(giornataPiena());
         render(Tornello);
         await screen.findByText('Entrati oggi');

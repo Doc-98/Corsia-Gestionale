@@ -1,4 +1,4 @@
--- Livelli dei corsi demo (ADR 0026): la catena della scuola nuoto e degli adulti, Luca Bianchi (staff@demo.leone) che
+-- Livelli dei corsi demo (ADR 0026): la catena della scuola nuoto e degli adulti, Luca Bianchi (staff@demo.corsia) che
 -- insegna anche nel Delfino Giallo, e qualche esito già dato nel suo primo turno.
 
 update corso c set livello_successivo_id = v.dopo::uuid

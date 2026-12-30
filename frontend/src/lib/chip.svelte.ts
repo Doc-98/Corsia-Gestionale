@@ -40,7 +40,7 @@ const inMemoria = new Map<string, Record<number, string>>();
 export const depositoLocale: Deposito = {
   leggi(uid) {
     try {
-      const v = localStorage.getItem(`leone:chip-simulato:${uid}`);
+      const v = localStorage.getItem(`corsia:chip-simulato:${uid}`);
       if (v) return JSON.parse(v) as Record<number, string>;
     } catch {
       /* niente memoria del browser: quella della pagina */
@@ -50,7 +50,7 @@ export const depositoLocale: Deposito = {
   scrivi(uid, blocchi) {
     inMemoria.set(uid, blocchi);
     try {
-      localStorage.setItem(`leone:chip-simulato:${uid}`, JSON.stringify(blocchi));
+      localStorage.setItem(`corsia:chip-simulato:${uid}`, JSON.stringify(blocchi));
     } catch {
       /* resta nella pagina */
     }

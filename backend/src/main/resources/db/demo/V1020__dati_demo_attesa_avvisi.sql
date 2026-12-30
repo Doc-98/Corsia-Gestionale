@@ -2,7 +2,7 @@
 -- un posto libero da oggi in AquaFitness, un avviso senza risposta, una conferma, e lo storico che ne deriva.
 do $$
 declare
-    segr uuid := (select persona_id from account where email = 'segreteria@demo.leone');
+    segr uuid := (select persona_id from account where email = 'segreteria@demo.corsia');
     t record;
     p record;
     k int;

@@ -18,7 +18,7 @@ const turno = (corso: string, attesa: VoceAttesa[], o: Partial<TurnoPosti> = {})
   fine: '17:45:00', posti: 8, occupati: 8, liberi: 0, liberoDal: null, inAttesa: attesa.length,
   attesa: attesa.map((v, i) => ({ ...v, posizione: i + 1 })), ...o,
 });
-const pagina = (turni: TurnoPosti[]): PaginaAttesa => ({ oggi: OGGI, societa: 'Leone XIII Sport', giorniRisposta: 3, turni, storico: [] });
+const pagina = (turni: TurnoPosti[]): PaginaAttesa => ({ oggi: OGGI, societa: 'Corsia Sport', giorniRisposta: 3, turni, storico: [] });
 
 describe('stato di una voce', () => {
   it('nuovo, avvisata entro il termine, scaduto dopo, saltata se il posto è passato al prossimo', () => {
@@ -84,7 +84,7 @@ describe('posti da assegnare', () => {
     expect(t.oggetto).toBe('Un posto per Chiara nel corso Delfino');
     expect(t.testo).toContain('lunedì 17:00 dal 02/11/2026');
     expect(t.testo).toContain('entro sab 31/10');
-    expect(t.testo).toContain('Leone XIII Sport');
+    expect(t.testo).toContain('Corsia Sport');
   });
 });
 

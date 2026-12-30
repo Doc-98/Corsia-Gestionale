@@ -38,7 +38,7 @@ begin
        or not exists (select 1 from campagna_turno where campagna_id = camp) then
         return;
     end if;
-    select persona_id into segr from account where lower(email) = 'segreteria@demo.leone';
+    select persona_id into segr from account where lower(email) = 'segreteria@demo.corsia';
     select prefisso into pref from campagna where id = camp;
     select s.dal into inizio from stagione s join campagna c on c.stagione_id = s.id where c.id = camp;
 

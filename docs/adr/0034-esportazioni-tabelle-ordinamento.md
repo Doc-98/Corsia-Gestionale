@@ -13,11 +13,11 @@ incassi) sul telefono si stringevano o perdevano colonne. Si ordinava solo nelle
 
 - **Esportazioni.** Il file principale della pagina è un pulsante della `BarraPagina` («Scarica … (.csv)»); gli altri
   file della stessa pagina stanno nel «⋯». Se non c'è niente da scaricare il pulsante resta, spento.
-- **Nome del file** `<prefisso>-<pagina>-<periodo>.<ext>`: `leone-incassi-2026-11.csv`, `leone-ore-2026-11.zip`,
-  `leone-incassi-annullamenti-2026-11-01_2026-11-15.csv`. Il prefisso è la prima parola del nome della società
+- **Nome del file** `<prefisso>-<pagina>-<periodo>.<ext>`: `corsia-incassi-2026-11.csv`, `corsia-ore-2026-11.zip`,
+  `corsia-incassi-annullamenti-2026-11-01_2026-11-15.csv`. Il prefisso è la prima parola del nome della società
   (Impostazioni), in minuscolo e senza accenti; senza nome, `gestionale`. Il periodo è il mese (`AAAA-MM`), il giorno
   (`AAAA-MM-GG`) o due giorni uniti da `_`; una pagina senza periodo usa il giorno dell'esportazione. Un secondo file
-  della stessa pagina aggiunge il suo nome dopo la pagina (`leone-ore-riepilogo-2026-11.csv`).
+  della stessa pagina aggiunge il suo nome dopo la pagina (`corsia-ore-riepilogo-2026-11.csv`).
   Lo stesso nome lo danno il server (`Content-Disposition`) e i file fatti nel browser.
 - **CSV per Excel italiano**: separatore `;`, virgola decimale, BOM UTF-8, righe `\r\n`.
 - **Restano col loro nome i documenti**, che non sono esportazioni di una pagina: il foglio ore nel modello della

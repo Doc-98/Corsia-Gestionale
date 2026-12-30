@@ -46,13 +46,13 @@ describe('richieste al server', () => {
 
   it('una modifica senza cookie chiede prima il token e lo manda decodificato', async () => {
     risposte.push(risposta(200, { accountId: 'a' }));
-    await api.login('segreteria@demo.leone', 'demo1234');
+    await api.login('segreteria@demo.corsia', 'demo1234');
     expect(chiamate.map((c) => c.url)).toEqual(['/api/auth/csrf', '/api/auth/login']);
     const login = chiamate[1];
     expect(login.init?.method).toBe('POST');
     expect(intestazioni(login)['X-XSRF-TOKEN']).toBe('abc==');
     expect(intestazioni(login)['Content-Type']).toBe('application/json');
-    expect(JSON.parse(login.init?.body as string)).toEqual({ email: 'segreteria@demo.leone', password: 'demo1234' });
+    expect(JSON.parse(login.init?.body as string)).toEqual({ email: 'segreteria@demo.corsia', password: 'demo1234' });
   });
 
   it('con il cookie già presente il token non si richiede', async () => {

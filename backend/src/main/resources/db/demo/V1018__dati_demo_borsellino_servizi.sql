@@ -1,4 +1,4 @@
--- Borsellino, phon e docce demo (persone inventate), con le regole della Leone XIII Sport dal sito: un credito vale
+-- Borsellino, phon e docce demo (persone inventate), con le regole prese dal sito di una società vera: un credito vale
 -- 0,20 €, ricarica minima 5 €, credito in euro valido un anno e trasferibile ai familiari, cauzione del braccialetto
 -- 10 €, crediti persi se il braccialetto si smarrisce. Il phon costa un credito, la prima doccia del giorno è gratis.
 -- Dispositivi con chiavi note (solo demo!): demo-phon-m, demo-phon-f, demo-phon-p, demo-docce-m, demo-docce-f, demo-saldo.

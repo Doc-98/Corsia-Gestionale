@@ -4,7 +4,7 @@
 
 ## Contesto
 
-L'ADR 0018 (parte 9) metteva il credito sul server: le macchine chiedono al gestionale e lui scala i crediti. Alla Leone
+L'ADR 0018 (parte 9) metteva il credito sul server: le macchine chiedono al gestionale e lui scala i crediti. Nella società di riferimento
 però, a quanto sappiamo ora (novembre 2026), la segreteria ricarica il braccialetto dal gestionale attuale, che registra
 il pagamento e **scrive il nuovo totale nella memoria del braccialetto**; le centraline di phon e docce leggono e scalano
 i crediti lì e **non sembrano collegate alla rete**. Il gestionale quindi non sa quanti crediti restano su un braccialetto

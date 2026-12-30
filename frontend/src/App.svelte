@@ -582,7 +582,7 @@
         <div class="marchio">
           <Marchio misura={34} />
           {#if !barraLato.ridotta}
-            <span class="nome-m"><span class="logo">Leone</span><span class="lbl">{nomeSocieta || 'Gestionale'}</span></span>
+            <span class="nome-m"><span class="logo">Corsia</span><span class="lbl">{nomeSocieta || 'Gestionale'}</span></span>
           {/if}
           <button
             type="button"

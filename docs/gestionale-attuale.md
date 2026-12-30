@@ -13,7 +13,7 @@ Schede: Anagrafica · Tessera · Certificati · Abbonamenti · Prenotazioni · B
   età calcolata), indirizzo completo, nazione, due telefoni, professione, documento, codice fiscale / partita IVA.
 - **Nucleo famiglia** (collega le persone di una famiglia).
 - **Quota stagionale**: prima iscrizione, data di scadenza, importo → da noi il *tesseramento*.
-- Altro: livello, due campi personalizzati, «Classe Leoniani»; venditore, contatto, istruttore, fonte.
+- Altro: livello, due campi personalizzati, «Classe scolastica»; venditore, contatto, istruttore, fonte.
 - Mailing list (SMS ed email), note esterne, note interne, casella messaggi.
 - **Blocca accesso / Blocca uscita** (il tornello controlla anche l'uscita).
 - **Sospensione** (sospeso dal / al).
@@ -59,7 +59,7 @@ persona, smarrito, disattivato), golden pass, ban, controlli al tornello con tut
 Riferimento per i **dati demo** e per capire cosa deve saper fare il gestionale; tutto diventa impostazione (vedi
 `docs/architettura.md`, «Per qualsiasi società sportiva», e la proposta in ADR 0018).
 
-**Dal regolamento sul sito** (leonexiiisport.it): quota associativa annuale 35 € (1/9–31/8, una sola anche con più
+**Dal regolamento sul sito della società**: quota associativa annuale 35 € (1/9–31/8, una sola anche con più
 attività, mai rimborsabile); corsi a prezzo per frequenza (es. mono 520 €, bi 795 €, tri 950 €), con prezzi diversi per
 gli alunni dell'Istituto; pacchetti a lezioni (Aquababy 15 lezioni); nuoto libero annuale per frequenza e pacchetti di
 ingressi con validità e fascia oraria; ingresso extra 5 €; quota fissa di 50 € per le squadre agonistiche. Riduzione

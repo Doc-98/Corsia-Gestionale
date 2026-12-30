@@ -148,7 +148,7 @@ describe('Livelli – la barra di pagina (blocco 7, lotto 2)', () => {
   it('un esito è un solo messaggio nella card e sparisce cambiando vista', async () => {
     vi.spyOn(api, 'livelli').mockResolvedValue(pagina([turno(1, 1)]));
     vi.spyOn(api, 'passaDiLivello').mockResolvedValue(dettaglio(turno(1, 1)));
-    localStorage.setItem('leone:anonimo:livelli.vista', 'anno');
+    localStorage.setItem('corsia:anonimo:livelli.vista', 'anno');
     render(Livelli);
     await fireEvent.click(await screen.findAllByRole('button', { name: /^Passa adesso a/ }).then((b) => b[0]));
     expect(await screen.findByText(/è in lista d'attesa in Tartarughe/)).toBeInTheDocument();

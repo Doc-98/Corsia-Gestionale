@@ -4,7 +4,7 @@ import { sessione } from './sessione.svelte';
  * Le scelte di vista (quale vista del piano vasca, quale vasca…) restano su questo dispositivo, per ogni account:
  * chi cambia vista la ritrova la volta dopo. Senza memoria del browser (finestra privata) si riparte dal predefinito.
  */
-const chiaveDi = (nome: string) => `leone:${sessione.utente?.accountId ?? 'anonimo'}:${nome}`;
+const chiaveDi = (nome: string) => `corsia:${sessione.utente?.accountId ?? 'anonimo'}:${nome}`;
 
 export function leggiPreferenza<T extends string>(nome: string, predefinito: T, ammessi?: readonly T[]): T {
   try {

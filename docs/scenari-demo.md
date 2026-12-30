@@ -3,24 +3,28 @@
 I personaggi dei dati demo (`backend/src/main/resources/db/demo`, profilo `demo`) e cosa mostra ciascuno. Gestionale e app
 delle famiglie raccontano la stessa storia sugli stessi dati. Sono tutte persone inventate. Questo elenco raccoglie tutti gli scenari della demo (inclusi quelli spostati dalla sezione «Provare il gestionale» del README).
 
+**Database demo creati prima del cambio di nome in Corsia:** gli account ora finiscono in `@demo.corsia` e i vecchi script demo
+sono cambiati, quindi Flyway si ferma all'avvio. Riparti da un database demo nuovo. Fa eccezione alla regola di non toccare
+le migrazioni pubblicate, solo per i dati demo: lo schema (`db/migration`) non è cambiato.
+
 ## Dispositivi registrati (Livello 2, fase 1)
 
-File `V1035`. Tre dispositivi inventati in **Impostazioni › Sistema › Dispositivi registrati** (visibile con `admin@demo.leone`):
+File `V1035`. Tre dispositivi inventati in **Impostazioni › Sistema › Dispositivi registrati** (visibile con `admin@demo.corsia`):
 
 | Dispositivo | Stato | Cosa mostra |
 |---|---|---|
-| Tablet atrio tornelli | Attivo | Abbinato alla Piscina, postazione «Atrio · tornello ingresso», con una consultazione essenziale registrata da `staff@demo.leone` |
-| PC segreteria 1 | Attivo | Valido per tutta la società, con una consultazione completa registrata da `segreteria@demo.leone` |
-| Tablet vecchio spogliatoi | Revocato | Motivo «Sostituito con nuovo tablet»; conserva comunque nello storico la consultazione passata di `coordinatore@demo.leone` |
+| Tablet atrio tornelli | Attivo | Abbinato alla Piscina, postazione «Atrio · tornello ingresso», con una consultazione essenziale registrata da `staff@demo.corsia` |
+| PC segreteria 1 | Attivo | Valido per tutta la società, con una consultazione completa registrata da `segreteria@demo.corsia` |
+| Tablet vecchio spogliatoi | Revocato | Motivo «Sostituito con nuovo tablet»; conserva comunque nello storico la consultazione passata di `coordinatore@demo.corsia` |
 
-Cosa si prova a mano: «Nuovo dispositivo…» mostra una sola volta codice monouso e QR; incollando il codice in «Il mio account › Questo dispositivo» (anche da `staff@demo.leone`) il browser diventa un dispositivo registrato attivo e abilita la scheda essenziale in sola lettura dal Tornello o da Clienti.
+Cosa si prova a mano: «Nuovo dispositivo…» mostra una sola volta codice monouso e QR; incollando il codice in «Il mio account › Questo dispositivo» (anche da `staff@demo.corsia`) il browser diventa un dispositivo registrato attivo e abilita la scheda essenziale in sola lettura dal Tornello o da Clienti.
 
 ## Cambio operatore con PIN e blocco inattività (Livello 2, fase 2)
 
 File `V1036` (ADR 0040). Sui dispositivi registrati gli operatori possono passare il turno senza scrivere email e password:
 
-- Gli account `admin@demo.leone`, `coordinatore@demo.leone`, `segreteria@demo.leone` e `staff@demo.leone` hanno il PIN demo `1234`.
-- `giulia@demo.leone` non ha il PIN impostato (serve per provare l'impostazione del primo PIN in «Il mio account › PIN per dispositivi condivisi» e verificare che non compaia nell'elenco prima di impostarlo).
+- Gli account `admin@demo.corsia`, `coordinatore@demo.corsia`, `segreteria@demo.corsia` e `staff@demo.corsia` hanno il PIN demo `1234`.
+- `giulia@demo.corsia` non ha il PIN impostato (serve per provare l'impostazione del primo PIN in «Il mio account › PIN per dispositivi condivisi» e verificare che non compaia nell'elenco prima di impostarlo).
 - Il blocco automatico per inattività parte a **10 minuti** in **Impostazioni › Sistema › Dispositivi registrati** (`0` = spento).
 
 Cosa si prova a mano: dopo aver abbinato il browser a un dispositivo registrato, usa l'icona «Cambia operatore» (barra laterale o menu «Altro») oppure esci: compare subito la schermata con i nomi e il tastierino PIN. In **Account e ruoli** si vede il tag «PIN attivo» e dal menu «⋯» si può azzerare il PIN di un collega.
@@ -28,7 +32,7 @@ Cosa si prova a mano: dopo aver abbinato il browser a un dispositivo registrato,
 ## Annullamenti con motivo
 
 Persone dedicate: non compaiono negli altri scenari, così le loro registrazioni non cambiano i conti di nessun altro. Gli
-annulli sono a nome del coordinatore demo, Paolo Galli (`coordinatore@demo.leone`).
+annulli sono a nome del coordinatore demo, Paolo Galli (`coordinatore@demo.corsia`).
 
 | Persona | File | Cosa mostra |
 |---|---|---|
@@ -53,7 +57,7 @@ File `V1031`. Nessun personaggio nuovo: le riconferme sono dieci persone che fre
 Giallo, Verde o Azzurro (le prime dieci per id, una richiesta a testa). Chi sono dipende dai dati di piano vasca: si
 trovano aprendo «Riconferme» nella campagna «Piscina · 1° periodo» (stagione prossima, aperta da 2 giorni). La
 campagna «Piscina · 2° periodo» è in bozza, senza richieste. Le registrazioni sono a nome della segreteria demo
-(`segreteria@demo.leone`).
+(`segreteria@demo.corsia`).
 
 | Richiesta | Stato | Cosa mostra |
 |---|---|---|
@@ -166,15 +170,15 @@ Dati in `V1037`. Le date sono relative a «adesso»: la demo si vede uguale ogni
 
 | Account | Cosa vedi nella campanella |
 |---|---|
-| `coordinatore@demo.leone` (Paolo Galli) | «Da fare» con le richieste dei turni; da leggere: i cambi orario e la sostituzione in cerca di un sostituto, il turno scoperto di domani sera (20:30–21:30); già letto: il passaggio di Sofia di ieri |
-| `segreteria@demo.leone` | «Da fare» con la cassa; da leggere: il passaggio di Sofia Marchetti sotto controllo (urgente, con il fumetto oro al banco) e «Cassa aperta da più di 14 ore» |
-| `staff@demo.leone` (Luca Bianchi) | «Marta Ricci ti propone uno scambio» da leggere, «La tua richiesta è stata approvata» già letta; niente «Da fare» |
-| `admin@demo.leone` | vede tutti gli avvisi a permesso |
+| `coordinatore@demo.corsia` (Paolo Galli) | «Da fare» con le richieste dei turni; da leggere: i cambi orario e la sostituzione in cerca di un sostituto, il turno scoperto di domani sera (20:30–21:30); già letto: il passaggio di Sofia di ieri |
+| `segreteria@demo.corsia` | «Da fare» con la cassa; da leggere: il passaggio di Sofia Marchetti sotto controllo (urgente, con il fumetto oro al banco) e «Cassa aperta da più di 14 ore» |
+| `staff@demo.corsia` (Luca Bianchi) | «Marta Ricci ti propone uno scambio» da leggere, «La tua richiesta è stata approvata» già letta; niente «Da fare» |
+| `admin@demo.corsia` | vede tutti gli avvisi a permesso |
 | `sara@`, `davide@` (solo turni) | stato vuoto: «Nessun avviso» e «Niente da gestire» |
 
 Come provare: sul computer la campanella sta accanto al marchio e apre una tendina (Esc la chiude); sotto i 1024 px è nella prima riga
 della barra di pagina e porta a `#/avvisi`. Aprire non segna niente: un avviso diventa letto al tocco sulla riga, che porta alla sua
-schermata. «Segna tutti come letti» azzera il numero. In `admin@demo.leone`, Impostazioni › Sistema › Notifiche: ogni tipo si
+schermata. «Segna tutti come letti» azzera il numero. In `admin@demo.corsia`, Impostazioni › Sistema › Notifiche: ogni tipo si
 spegne e si cambia il destinatario; «giorni» dei turni scoperti (1–14) e la conservazione. La demo apre la cassa principale «Segreteria» con una sessione di 20 ore fa (è `V1037` a farlo: i dati delle chiusure, `V1022`, arrivano solo a ieri). L'avviso dipende da
 «Avvisa se una cassa resta aperta» in Impostazioni › Cassa (di partenza 14 ore; 0 = mai): chiudi la cassa e l'avviso sparisce. Il turno
 scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `D0000001` al tornello: arriva un avviso nuovo e il fumetto al banco.
@@ -184,7 +188,7 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
 - **Scadenze e promemoria** (ADR 0012, 0013): pagina «Scadenze» (certificati, abbonamenti, tesseramento mancante) e
   promemoria email automatici con testi modificabili; senza server di posta le email si registrano ma non partono.
   Account dello staff con password temporanea.
-- **Promemoria nelle Impostazioni** (da `admin@demo.leone` o dalla segreteria, permesso «Promemoria email»; vedi anche «Eliminare postazioni, mansioni, casse e ruoli»): «Quando partono» è una linea dei giorni con
+- **Promemoria nelle Impostazioni** (da `admin@demo.corsia` o dalla segreteria, permesso «Promemoria email»; vedi anche «Eliminare postazioni, mansioni, casse e ruoli»): «Quando partono» è una linea dei giorni con
   una riga per tipo e le email come pillole; la linea scorre di lato dentro la card e i nomi restano fermi. Di partenza sono accesi
   «Certificato medico» (30 e 7 giorni prima), «Abbonamento» (15 giorni prima) e «Tesseramento mancante» (ogni 7 giorni, 3 volte);
   «Tesseramento in scadenza» e «Pagamento scaduto» sono spenti. L'interruttore di un tipo agisce subito su tutte le sue email.
@@ -203,7 +207,7 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
 - **Impostazioni della società** (admin, ADR 0018): «Impostazioni → Dati, stagioni e gruppi» con i dati della società, le stagioni con la quota
   associativa (demo: la scorsa, quella in corso e la prossima, dal 1/9 al 31/8, 35 €) e i gruppi di clienti (demo: «Alunni dell'Istituto»,
   «Squadra agonistica»); i gruppi si danno dalla scheda.
-- **Listino e regole di prezzo** (ADR 0018): «Impostazioni → Listino» con i prezzi della Leone (scuola nuoto mono 520 €, bi 795 €,
+- **Listino e regole di prezzo** (ADR 0018): «Impostazioni → Listino» con i prezzi della società di riferimento (scuola nuoto mono 520 €, bi 795 €,
   alunni dell'Istituto 460 €, nuoto libero, carnet) e, in «Impostazioni → Regole di prezzo», le regole (riduzione tardiva, recesso, sospensione, rate). Cambia una percentuale: in fondo alla pagina compare la barra «1 modifica da salvare» con «Annulla» e «Salva»; scrivi 150 in una percentuale e «Salva» si spegne.
   Nella scheda, «Nuovo abbonamento…» nel riassunto (o «Aggiungi un abbonamento…» in fondo alla scheda «Corsi e abbonamenti») apre il foglio che vende dal listino con l'importo proposto; cambiarlo richiede il permesso
   «Cambiare l'importo proposto» e un motivo. Sulla riga di un abbonamento c'è «Sospendi…»; nel menu «⋯» della riga, «Termina l'abbonamento…» apre il foglio «Termina l'abbonamento» (l'ultima voce, «Annulla l'abbonamento», chiede «Annulla?»): l'interruttore «Recesso» e la riga del rimborso secondo la regola di recesso; «Torna indietro» esce senza fare niente.
@@ -223,7 +227,7 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
   perdere se la regola lo dice. Pagina «Phon e docce» con un **simulatore** delle macchine (scrivi o leggi il codice,
   anche col telefono): prova Leonardo Ferri (`0C7A5CAE`, 37 crediti; la prima doccia del giorno è gratis). Regole in
   «Impostazioni → Macchine e crediti» (regole del borsellino e del braccialetto, servizi e dispositivi).
-- **Macchine e crediti nelle Impostazioni** (ADR 0030, da `admin@demo.leone`): «Servizi» sono un elenco con foglio: «Phon» («1 credito · 5 minuti») e
+- **Macchine e crediti nelle Impostazioni** (ADR 0030, da `admin@demo.corsia`): «Servizi» sono un elenco con foglio: «Phon» («1 credito · 5 minuti») e
   «Doccia» («1 credito · 1 gratis al giorno · 4 minuti»); si riordinano con la maniglia e si spengono con l'interruttore, subito. «Macchine»
   elenca le cinque macchine con il servizio sotto il nome (tre phon, due docce) e il lettore «Saldo all'ingresso» (mostra il saldo). Il tocco apre il foglio
   della macchina: l'interruttore «acceso», il servizio, «Nuova chiave». Il tipo non si cambia dopo la creazione. Una macchina o un
@@ -237,8 +241,8 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
   in fondo alla barra laterale, che scorre e mostra l’elenco delle impostazioni per area («← Impostazioni» torna
   indietro); sul telefono da «Altro». Sotto il titolo di ogni pagina c'è una riga corta e il fumetto «i» con il resto. Le
   modifiche di una pagina si salvano insieme dalla barra «N modifiche da salvare»; in «Regole del tornello» accendi o
-  spegni una regola o cambia un parametro e compare la stessa barra (da `admin@demo.leone`).
-- **Gruppi, stagioni, calendario e listino: riordinare ed eliminare** (ADR 0029, da `admin@demo.leone`). In «Impostazioni → Dati, stagioni e gruppi»
+  spegni una regola o cambia un parametro e compare la stessa barra (da `admin@demo.corsia`).
+- **Gruppi, stagioni, calendario e listino: riordinare ed eliminare** (ADR 0029, da `admin@demo.corsia`). In «Impostazioni → Dati, stagioni e gruppi»
   i gruppi sono un elenco con foglio: l'ordine dell'elenco è anche l'ordine delle precedenze. «Alunni dell'Istituto» ha il tag «1ª precedenza» e
   «1 da verificare» (la dichiarazione di Emma Fiore), «Squadra agonistica» la «2ª precedenza». Trascina «Squadra agonistica» sopra l'altro: i tag
   cambiano subito (poi rimettili com'erano). Tocca il cestino di «Squadra agonistica»: non chiede «Elimina?», si apre la finestra con le
@@ -257,16 +261,16 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
   «Nuova chiusura» (chiudilo senza aggiungere). In «Listino» i tipi di offerta sono schede e il tocco su un'offerta apre il foglio con
   le frequenze e i gruppi come chip. In «Regole di prezzo» scaglioni e rate sono righe: «Aggiungi uno scaglione» fa comparire la barra «1 modifica da salvare»
   (poi «Annulla»); scegli la stagione scorsa, che non ha un listino, per vedere «Nessun abbonamento nel listino.».
-- **Ricevute e Cassa nelle Impostazioni** (ADR 0029 per le serie, ADR 0030 per le casse; da `admin@demo.leone`): in «Ricevute» le serie sono un elenco con foglio («Salva la serie»,
+- **Ricevute e Cassa nelle Impostazioni** (ADR 0029 per le serie, ADR 0030 per le casse; da `admin@demo.corsia`): in «Ricevute» le serie sono un elenco con foglio («Salva la serie»,
   «Aggiungi la serie»). «Ricevute» (accesa) porta il tag «Richiesta dal sistema» e non ha cestino né interruttore: è l'ultima serie di ricevute accesa.
   «Fatture» è spenta e non ha mai emesso: il cestino la elimina davvero. Prova a spegnere «Ricevute»: il programma si ferma con il messaggio su due righe. Aggiungi una serie di tipo ricevuta e accendila: ora «Ricevute» si può spegnere. In «Cassa» c'è
   una sola cassa, «Segreteria», che è la principale e non ha cestino né interruttore; l'elenco delle casse compare scegliendo «Una per postazione» in «Quante casse». Aggiungi una cassa nuova («Aggiungi la cassa»): si elimina
   subito. Il riscontro con il POS non si sceglie più in Cassa: la riga dice «Si riscontrano: Bancomat» e il pulsante «Metodi di pagamento» porta al foglio
   del metodo (apri «Bancomat»: l'interruttore «Riscontro con il POS»; «Nel cassetto» e «Da incassare» non lo hanno).
-- **Eliminare postazioni, mansioni, casse e ruoli; promemoria in sola lettura** (ADR 0030, da `admin@demo.leone`). Prova nella demo:
+- **Eliminare postazioni, mansioni, casse e ruoli; promemoria in sola lettura** (ADR 0030, da `admin@demo.corsia`). Prova nella demo:
   - **Permessi dei ruoli demo.** Il nuovo permesso «Promemoria email» (area «Clienti e accessi») ce l'hanno di partenza l'admin (ha tutto),
     il coordinatore e la segreteria, cioè chi ha «Clienti»; lo staff no. In «Account e ruoli → Ruoli» togli «Promemoria email» alla Segreteria e salva: entrando
-    come `segreteria@demo.leone`, «Promemoria email» si legge ma è in sola lettura (interruttori e campi spenti, niente «Manda i promemoria di
+    come `segreteria@demo.corsia`, «Promemoria email» si legge ma è in sola lettura (interruttori e campi spenti, niente «Manda i promemoria di
     oggi», una riga corta con il fumetto «i»). Poi rimettilo.
   - **Mansioni e tariffe.** Sotto il titolo lo switch «Elenco» / «Tessere» cambia come si vedono le postazioni (la scelta resta nel browser);
     i fogli sono gli stessi. Le mansioni demo sono «Assistente spogliatoio» e «Assistente atrio».
@@ -281,10 +285,10 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
   - **Casse.** «Segreteria» è la principale e non ha il cestino. In «Impostazioni → Cassa» scegli «Una per postazione», aggiungi una cassa e eliminala: una cassa nuova sparisce subito; se la apri, «Non si può eliminare: … è aperta» finché non la chiudi. La cassa «Segreteria» ha le chiusure delle ultime due settimane: restano
     nello storico se una cassa viene eliminata.
   - **Ruoli.** In «Account e ruoli → Ruoli» i quattro ruoli predefiniti non si eliminano. Crea un ruolo tuo (sarà un ruolo senza persone: il cestino a due tocchi), poi dallo a
-    una persona e riprova: si apre la finestra con la tendina «al suo posto» e le conseguenze («1 persona passa a …»). Per vedere l'auto-blocco: da `admin@demo.leone` crea un ruolo che dà «Ruoli e permessi» e daglielo su `segreteria@demo.leone`; entra come segreteria e prova a eliminare quel ruolo (è l'unico che le dà «Ruoli e permessi»): la finestra si apre, il pulsante resta spento e sotto compare il messaggio su due righe. Con un altro ruolo che le dà «Ruoli e permessi» l'eliminazione passa.
+    una persona e riprova: si apre la finestra con la tendina «al suo posto» e le conseguenze («1 persona passa a …»). Per vedere l'auto-blocco: da `admin@demo.corsia` crea un ruolo che dà «Ruoli e permessi» e daglielo su `segreteria@demo.corsia`; entra come segreteria e prova a eliminare quel ruolo (è l'unico che le dà «Ruoli e permessi»): la finestra si apre, il pulsante resta spento e sotto compare il messaggio su due righe. Con un altro ruolo che le dà «Ruoli e permessi» l'eliminazione passa.
   - **Telefono.** Sotto i 420 px in «Account e ruoli» il bottone «Nuovo account…» / «Nuovo ruolo…» mostra solo il «+».
 - **Annullamenti con motivo** (ADR 0031; backend pronto, foglio «Annulla…» e vista «Annullamenti» in sviluppo nel frontend). Da
-  `coordinatore@demo.leone` (Paolo Galli: ha «Annullare pagamenti», «Vedere gli annullamenti» e «Clienti»; `admin@demo.leone` ha tutto).
+  `coordinatore@demo.corsia` (Paolo Galli: ha «Annullare pagamenti», «Vedere gli annullamenti» e «Clienti»; `admin@demo.corsia` ha tutto).
   Le persone demo sono inventate e dedicate, cercale in «Clienti» o chiamale dall'API:
   - **Irene Santoro**: due addebiti annullati, «Cuffia inserita due volte» (voce «Registrato due volte», 5 €) e «Lezione di prova»
     (voce «Altro» con il testo «Cambiato il giorno con la segreteria: rifatto sul turno del giovedì», 15 €).
@@ -295,13 +299,13 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
     e non torna valido; per scadenze e promemoria conta come scaduto. Non ha un braccialetto: il messaggio del tornello («Certificato medico non più valido
     dal …») è provato dai test (`AnnullamentiSpecificaTest`).
   - **Chiara Sartori**: un certificato registrato per errore e annullato con la voce «Date sbagliate», e quello giusto, valido.
-  Prova nella demo, con l'API (da `coordinatore@demo.leone`): `GET /api/annullamenti` mostra gli annullamenti di oggi; allarga il
+  Prova nella demo, con l'API (da `coordinatore@demo.corsia`): `GET /api/annullamenti` mostra gli annullamenti di oggi; allarga il
   periodo con `?dal=` (le date sono di 6–14 giorni fa; il periodo massimo è 366 giorni) per vedere le righe di Irene, Gianni,
   Livia e Chiara. `GET /api/annullamenti/motivi?ambito=PAGAMENTO` dà le voci per annullare un pagamento. Per provare un annullo
   nuovo registra un pagamento a una persona tua e annullalo con `POST /api/pagamenti/{id}/annulla` `{motivoId, testo}`. Il vecchio corpo
   `{motivo}` non si accetta più (400).
 - La segreteria ha di partenza tutta la gestione; ruoli e permessi si cambiano dalla pagina «Ruoli e permessi» (admin).
-- **Campagne di iscrizione, fase 1** (ADR 0026; dati in `V1031`): da `segreteria@demo.leone` o `coordinatore@demo.leone`, voce
+- **Campagne di iscrizione, fase 1** (ADR 0026; dati in `V1031`): da `segreteria@demo.corsia` o `coordinatore@demo.corsia`, voce
   «Campagne» nel gruppo Piscina (stagione prossima). La stagione è divisa in due periodi (1° da settembre a gennaio, 2° da
   febbraio ad agosto: si cambiano in «Impostazioni → Dati, stagioni e gruppi», card della stagione). La campagna «Piscina · 1° periodo» è aperta, con la barra delle sei fasi
   (le fasi 5–6 sono sulla barra ma spente: arrivano dopo) e i riquadri che portano alle code; «Piscina · 2° periodo» è in bozza e
@@ -314,7 +318,7 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
   piano vasca, negli iscritti di un turno e nel dettaglio di una lezione il posto di chi non ha ancora risposto compare come
   «posto tenuto». Il gruppo «Alunni dell'Istituto» ha 7 «giorni per rispondere» (Impostazioni → Dati, stagioni e gruppi); i
   criteri della graduatoria (frequentava, fratelli, Alunni dell'Istituto) stanno in «Impostazioni → Campagne di iscrizione»
-  (`admin@demo.leone`). Ogni persona con una richiesta ha il riquadro «Campagne» nella scheda. Le date delle scadenze sono relative a oggi.
+  (`admin@demo.corsia`). Ogni persona con una richiesta ha il riquadro «Campagne» nella scheda. Le date delle scadenze sono relative a oggi.
   Nella demo le iscrizioni di partenza di queste persone finiscono il giorno prima del 1° periodo: è voluto (il posto lo tiene la proposta).
 - **Campagne di iscrizione, fase 2** (ADR 0026; dati in `V1032`): nella stessa campagna «Piscina · 1° periodo» la raccolta è aperta
   da 5 giorni e le precedenze chiudono tra 10, quindi le posizioni sono ancora «indicative». Dal riquadro «Richieste nuove» (o dalla
@@ -333,7 +337,7 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
   in minuscolo o senza trattino. «Stampa i criteri» (pagina della campagna o della graduatoria) apre la pagina dei criteri, senza nomi.
   Per provare «Rientra tra le richieste nuove…» apri nelle Riconferme la riconferma scaduta della demo (la 9ª della fase 1,
   che nei dati resta com'è). Non c'è nessun pulsante per stampare o esportare la graduatoria: è voluto.
-- **Campagne di iscrizione, fase 3** (ADR 0026, §7b; dati in `V1033`): da `segreteria@demo.leone` o `coordinatore@demo.leone`, nella
+- **Campagne di iscrizione, fase 3** (ADR 0026, §7b; dati in `V1033`): da `segreteria@demo.corsia` o `coordinatore@demo.corsia`, nella
   campagna «Piscina · 1° periodo» apri «Assegna i turni» dalla barra (o `#/campagne/<id>/assegnazione`) e scegli il corso **Stella Marina**.
   Scegli una richiesta a sinistra (anche con le frecce e Invio), poi tocca «Assegna» sul turno: nasce una bozza, che non scrive a nessuno;
   «Rimuovi» la toglie. Cosa trovi: **Gaia Immaginaria** chiede due volte a settimana e ha una bozza «1 di 2»; **Marco Prova** ha la bozza in un
@@ -344,7 +348,7 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
   passaggi»): la matita sul turno (serve «Campagne») cambia i posti della campagna. Su un turno pieno «Assegna» chiede «Assegna in soprannumero?»
   a due tocchi. «Invia N proposte…» manda le bozze complete; con riconferme e nuove insieme ognuna ha il suo testo. Sul telefono (o con la finestra
   stretta) la pagina mostra un turno alla volta. I turni scelti dai dati dipendono dal piano vasca della tua installazione, ma restano gli stessi casi.
-- **Campagne di iscrizione, fase 4** (ADR 0026, §7c; dati in `V1034`): da `segreteria@demo.leone`, nella campagna «Piscina · 1° periodo» apri «Apri i posti liberati»
+- **Campagne di iscrizione, fase 4** (ADR 0026, §7c; dati in `V1034`): da `segreteria@demo.corsia`, nella campagna «Piscina · 1° periodo» apri «Apri i posti liberati»
   (fase «Scorrimento») o `#/campagne/<id>/scorrimento` e scegli il corso **Stella Marina**. Al centro c'è la persona corrente (la prima della coda nell'ordine della
   graduatoria; con **Rita Pienotto** e **Sergio Saltato** ci sono le richieste della fase 3 che non hanno una bozza e possono avere un posto, per esempio Teo Racconto): «Proponi» su un turno apre il pannello della bozza,
   «Invia la proposta» (email) o «Segna avvisata» (a voce) la manda. Per **Rita** il turno libero è «Non l'aveva scelto»: serve «Perché questo turno».
@@ -353,4 +357,4 @@ scoperto sparisce se lo assegni. Per un nuovo passaggio sotto controllo scrivi `
   codice e «fino al» (apri «Liste d'attesa»: sta prima di chi è senza campagna). Per la rinuncia con rimborso apri la richiesta di **Alba Rinunciataria**
   (pannello della richiesta → «Rinuncia con rimborso»): 500 € pagati, importo proposto dalla regola «Recesso» della stagione; per correggerlo serve «Cambiare
   l'importo proposto» e la nota. Dalla pagina della campagna, «Chiudi la campagna…» (con le proposte aperte come quella di Viola dice di chiuderle prima).
-  Per provare l'acconto accendi «Pagare per confermare» in Impostazioni › Campagne (`admin@demo.leone`) e conferma una riconferma con l'abbonamento.
+  Per provare l'acconto accendi «Pagare per confermare» in Impostazioni › Campagne (`admin@demo.corsia`) e conferma una riconferma con l'abbonamento.

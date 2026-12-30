@@ -241,7 +241,7 @@ impl GestoreNfc {
 
         let interno = Arc::clone(&self.interno);
         thread::Builder::new()
-            .name("leone-nfc-pcsc".into())
+            .name("corsia-nfc-pcsc".into())
             .spawn(move || {
                 ciclo_ascolto(app, interno, generazione, arresto, lettore_pulito, ordine);
             })

@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#10212B" />
-    <title>Leone Gestionale</title>
+    <title>Corsia Gestionale</title>
     <script>
       // Tema e densità prima del primo disegno, così non lampeggia: le scelte di Impostazioni › Aspetto
       // (src/lib/tema.svelte.ts e src/lib/densita.svelte.ts)
@@ -13,8 +13,8 @@
         var scelta = null;
         var densita = null;
         try {
-          scelta = localStorage.getItem('leone:tema');
-          densita = localStorage.getItem('leone:densita');
+          scelta = localStorage.getItem('corsia:tema');
+          densita = localStorage.getItem('corsia:densita');
         } catch (e) {}
         var scuro = scelta === 'scuro' || (scelta !== 'chiaro' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.tema = scuro ? 'scuro' : 'chiaro';

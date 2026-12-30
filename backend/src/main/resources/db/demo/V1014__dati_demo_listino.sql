@@ -1,4 +1,4 @@
--- Il listino demo della stagione in corso e della prossima, con i prezzi e le regole del sito della Leone XIII Sport
+-- Il listino demo della stagione in corso e della prossima, con i prezzi e le regole del sito di una società vera
 -- (scuola nuoto mono 520 €, bi 795 €; alunni dell'Istituto 460 €; nuoto libero e carnet; riduzione tardiva, rate,
 -- recesso, sospensione). Il gruppo «Alunni dell'Istituto» è in V1013.
 create temporary table stagioni_listino as

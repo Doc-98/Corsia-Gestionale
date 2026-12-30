@@ -19,7 +19,7 @@
     <div class="corsie" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="marchio-a">
       <Marchio misura={44} />
-      <span class="nome"><b>Leone</b><span>{societa || 'Gestionale'}</span></span>
+      <span class="nome"><b>Corsia</b><span>{societa || 'Gestionale'}</span></span>
     </div>
     <div class="frase">
       <h2>{titolo}</h2>

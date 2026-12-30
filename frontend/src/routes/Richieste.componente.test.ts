@@ -55,7 +55,7 @@ describe('Le mie richieste – barra e vista', () => {
     expect(vista).toHaveClass('seg');
     expect(within(vista).getAllByRole('button').map((b) => b.textContent)).toEqual(['Tutto in una pagina', 'A schede']);
     await passaAlleSchede();
-    expect(localStorage.getItem('leone:a1:richieste.vista')).toBe('schede');
+    expect(localStorage.getItem('corsia:a1:richieste.vista')).toBe('schede');
     expect(await screen.findByRole('tablist', { name: 'Quali richieste' })).toBeInTheDocument();
   });
 

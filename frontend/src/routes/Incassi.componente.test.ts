@@ -59,7 +59,7 @@ function prepara(opts: {
   const { vista = 'periodo', dati = nessuno, aperti = [], chiusure = [], permessi = ['PAGAMENTI'], mockCassaErrore = false } = opts;
   sessione.utente = utente(permessi);
   sessione.pronto = true;
-  if (vista) localStorage.setItem('leone:a1:incassi.vista', vista);
+  if (vista) localStorage.setItem('corsia:a1:incassi.vista', vista);
   vi.spyOn(api, 'incassi').mockResolvedValue(dati);
   vi.spyOn(api, 'daIncassare').mockResolvedValue(aperti);
   vi.spyOn(api, 'chiusureCassa').mockResolvedValue(chiusure);
@@ -395,7 +395,7 @@ describe('Incassi – file nella barra, spenti se non c\'è niente', () => {
   const testo = (f: { byte: Uint8Array }) => new TextDecoder().decode(f.byte.slice(3));
 
   beforeEach(() => {
-    ambiente.societa = 'Leone XIII Sport';
+    ambiente.societa = 'Corsia Sport';
     file = [];
     const blob: Blob[] = [];
     Object.assign(URL, { createObjectURL: (b: Blob) => (blob.push(b), `blob:${blob.length - 1}`), revokeObjectURL: vi.fn() });
@@ -417,14 +417,14 @@ describe('Incassi – file nella barra, spenti se non c\'è niente', () => {
     expect(await pulsanteCsv('Scarica le chiusure (.csv)')).toBeDisabled();
   });
 
-  it.each(['cassa', 'periodo', 'registro'])('vista «%s»: si scarica «leone-incassi-<giorno>.csv» con BOM, «;» e virgola decimale', async (vista) => {
+  it.each(['cassa', 'periodo', 'registro'])('vista «%s»: si scarica «corsia-incassi-<giorno>.csv» con BOM, «;» e virgola decimale', async (vista) => {
     prepara({ vista, dati: tre, mockCassaErrore: true });
     render(Incassi);
     const b = await pulsanteCsv('Scarica i pagamenti (.csv)');
     await waitFor(() => expect(b).toBeEnabled());
     await fireEvent.click(b);
     await waitFor(() => expect(file).toHaveLength(1));
-    expect(file[0].nome).toBe(`leone-incassi-${oggi}.csv`);
+    expect(file[0].nome).toBe(`corsia-incassi-${oggi}.csv`);
     expect([...file[0].byte.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
     const righe = testo(file[0]).split('\r\n');
     expect(righe[0]).toBe('"Data";"Importo";"Chi paga";"Metodi";"Per";"Note";"Annullato"');
@@ -433,14 +433,14 @@ describe('Incassi – file nella barra, spenti se non c\'è niente', () => {
     expect(righe[4]).toContain('"-5,00"');
   });
 
-  it('le chiusure: «leone-incassi-chiusure-<giorno>.csv»', async () => {
+  it('le chiusure: «corsia-incassi-chiusure-<giorno>.csv»', async () => {
     prepara({ vista: 'chiusure', chiusure: [chiusura('s1', 'Paolo Neri', 0)], mockCassaErrore: true });
     render(Incassi);
     const b = await pulsanteCsv('Scarica le chiusure (.csv)');
     await waitFor(() => expect(b).toBeEnabled());
     await fireEvent.click(b);
     await waitFor(() => expect(file).toHaveLength(1));
-    expect(file[0].nome).toBe(`leone-incassi-chiusure-${oggi}.csv`);
+    expect(file[0].nome).toBe(`corsia-incassi-chiusure-${oggi}.csv`);
     const righe = testo(file[0]).split('\r\n');
     expect(righe).toHaveLength(2);
     expect(righe[0].startsWith('"Chiusa il";"Cassa";"Chiusa da"')).toBe(true);
@@ -477,7 +477,7 @@ describe('Incassi – i pagamenti del periodo si ordinano', () => {
     expect(nomiTabella()).toEqual(['Bruno Verdi', 'Chiara Neri', 'Anna Bianchi']); // l'importo parte dal più grande
     await u.click(within(th('Metodo')).getByRole('button'));
     expect(nomiTabella()[0]).toBe('Chiara Neri'); // «Contanti» prima di «POS»; a parità resta l'ordine di prima
-    expect(localStorage.getItem('leone:a1:ordine.incassi.pagamenti')).toBe('metodo:su');
+    expect(localStorage.getItem('corsia:a1:ordine.incassi.pagamenti')).toBe('metodo:su');
   });
 
   it('sotto i 768 px sono schede e l\'ordine si sceglie dal menu «Ordina per» nella barra', async () => {

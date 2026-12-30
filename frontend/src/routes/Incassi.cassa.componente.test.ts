@@ -37,7 +37,7 @@ const paginaCassa = (): PaginaCassa => ({
 function prepara(vista: string, permessi: Permesso[] = ['PAGAMENTI', 'PAGAMENTI_ANNULLA'], aperti: DaIncassare[] = [], dati: DatiIncassi = nessuno) {
   sessione.utente = utente(permessi);
   sessione.pronto = true;
-  localStorage.setItem('leone:a1:incassi.vista', vista);
+  localStorage.setItem('corsia:a1:incassi.vista', vista);
   vi.spyOn(api, 'incassi').mockResolvedValue(dati);
   vi.spyOn(api, 'daIncassare').mockResolvedValue(aperti);
   vi.spyOn(api, 'chiusureCassa').mockResolvedValue([]);

@@ -170,7 +170,7 @@ describe('il telefono come lettore', () => {
 
 describe('indirizzo da aprire sul telefono', () => {
   it('su un server vero resta quello', () => {
-    expect(indirizzoPerTelefono('https://gestionale.leone.local', ['192.168.1.9'])).toEqual({ url: 'https://gestionale.leone.local', localhost: false, sviluppo: false });
+    expect(indirizzoPerTelefono('https://gestionale.corsia.local', ['192.168.1.9'])).toEqual({ url: 'https://gestionale.corsia.local', localhost: false, sviluppo: false });
   });
   it('con localhost usa l\'indirizzo del PC in rete, con la stessa porta', () => {
     expect(indirizzoPerTelefono('http://localhost:5173', ['192.168.1.9'])).toEqual({ url: 'http://192.168.1.9:5173', localhost: false, sviluppo: true });

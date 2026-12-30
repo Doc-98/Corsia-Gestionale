@@ -21,7 +21,7 @@ const elencoDemo: ElencoOperatoriPin = {
 const meMarco: Me = {
   accountId: 'acc-2',
   personaId: 'per-2',
-  email: 'staff@demo.leone',
+  email: 'staff@demo.corsia',
   nome: 'Marco',
   cognome: 'Verdi',
   ruoli: [{ ruolo: 'STAFF', impiantoId: null }],

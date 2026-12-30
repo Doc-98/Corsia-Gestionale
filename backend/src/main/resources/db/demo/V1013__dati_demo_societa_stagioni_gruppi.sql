@@ -1,6 +1,6 @@
--- La società demo, le sue stagioni (dal 1/9 al 31/8, quota 35 €) e due gruppi di clienti, come sul sito della Leone
--- XIII Sport. Persone inventate.
-update societa set nome = 'Leone XIII Sport', ragione_sociale = 'Leone XIII Sport S.S.D. a r.l.', citta = 'Milano', provincia = 'MI',
+-- La società demo, le sue stagioni (dal 1/9 al 31/8, quota 35 €) e due gruppi di clienti, come sul sito della società
+-- di riferimento. Persone inventate.
+update societa set nome = 'Corsia Sport', ragione_sociale = 'Corsia Sport S.S.D. a r.l.', citta = 'Milano', provincia = 'MI',
     email = 'segreteria@example.org', giorni_anticipo = 30;
 
 -- la stagione scorsa, quella in corso e la prossima, calcolate su oggi

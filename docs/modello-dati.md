@@ -1,4 +1,4 @@
-# Leone Gestionale – modello dati
+# Corsia Gestionale – modello dati
 
 Estratto da [architettura.md](architettura.md) per mantenere snella la lettura iniziale. Leggi solo il diagramma o il modulo che ti riguarda (`Identità`, `Struttura`, `Staff`, `Piano vasca`, `Clienti`, `Accessi`, `Campagne`, `Notifiche`).
 
@@ -48,7 +48,7 @@ erDiagram
   come le altre; i fratelli si ricavano dai tutori in comune (ADR 0014).
 - `account`: credenziali di accesso (email, hash della password, attivo). Non tutti hanno un account.
 - `assegnazione_ruolo`: ruolo + ambito (impianto, oppure tutta la società) + validità; un ruolo eliminato lascia `ruolo` a null e `ruolo_nome` (V38), e l'assegnazione è chiusa.
-- `dispositivo_registrato` e `impostazioni_sicurezza` (V53, ADR 0036): dispositivi della società registrati con codice monouso/QR e cookie `HttpOnly` `LEONE_DISPOSITIVO` (revocabile subito; eliminabile tenendo la copia del nome nello storico); impostazione facoltativa `richiedi_dispositivo_scheda_completa` (spenta di base) e `durata_codice_ore` (1–24 ore).
+- `dispositivo_registrato` e `impostazioni_sicurezza` (V53, ADR 0036): dispositivi della società registrati con codice monouso/QR e cookie `HttpOnly` `CORSIA_DISPOSITIVO` (revocabile subito; eliminabile tenendo la copia del nome nello storico); impostazione facoltativa `richiedi_dispositivo_scheda_completa` (spenta di base) e `durata_codice_ore` (1–24 ore).
 - `consultazione_scheda` (modulo `clienti`): registro delle schede cliente aperte, con `livello` (`ESSENZIALE` / `COMPLETA`), `dispositivo_id` (riferimento semplice) e copia `dispositivo_nome` (V53).
 
 **Struttura**

@@ -37,7 +37,7 @@ begin
        or not exists (select 1 from persona where id in (marco, emma, sofia)) then
         return;
     end if;
-    select persona_id into segr from account where lower(email) = 'segreteria@demo.leone';
+    select persona_id into segr from account where lower(email) = 'segreteria@demo.corsia';
     select prefisso into pref from campagna where id = camp;
 
     -- i posti dei turni del corso (le iscrizioni della demo cambiano da una installazione all'altra): iscritti oggi e proposte che occupano

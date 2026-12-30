@@ -6,10 +6,10 @@ rompere senza accorgersene. Se una regola cambia, si aggiorna qui e nell'ADR che
 
 ## Principi di prodotto
 
-- **Per qualsiasi società sportiva.** Il gestionale non è su misura per la Leone XIII Sport: prezzi, sconti, stagioni,
-  quote, regole e testi sono impostazioni, non valori nel codice. I dati della Leone servono solo come dati di prova.
+- **Per qualsiasi società sportiva.** Il gestionale non è su misura per una sola società: prezzi, sconti, stagioni,
+  quote, regole e testi sono impostazioni, non valori nel codice. I dati della società di riferimento servono solo come dati di prova.
 - **Davanti a un bivio, tutte le strade.** Se le società possono lavorare in modi diversi, si implementano tutte le
-  opzioni e un'impostazione sceglie quale usare, invece di costruire solo il modo della Leone.
+  opzioni e un'impostazione sceglie quale usare, invece di costruire solo il modo della società di riferimento.
 - **Libertà per chi lo usa.** Ogni automatismo che limita (blocchi, regole automatiche, solleciti, promemoria) si
   accende e si spegne, con tempi impostabili, e/o è un permesso da dare o no a un ruolo. Il programma avvisa, la
   persona decide.

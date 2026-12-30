@@ -66,7 +66,7 @@ const pienoDiCorsie: Piano = {
     conflitti: [], iscritti: 3, posti: 8,
   }],
 };
-const chiave = (nome: string) => `leone:${utente.accountId}:${nome}`;
+const chiave = (nome: string) => `corsia:${utente.accountId}:${nome}`;
 
 describe('PianoVasca – la barra: periodo e vista, scelte ricordate', () => {
   beforeEach(() => {

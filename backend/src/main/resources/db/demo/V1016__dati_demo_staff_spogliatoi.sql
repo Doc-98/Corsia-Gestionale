@@ -34,11 +34,11 @@ insert into staff_demo values
 
 insert into persona (id, nome, cognome, email)
 select ('00000000-0000-0000-0000-00000000' || (1300 + n)::text)::uuid, nome, cognome,
-       lower(nome || '.' || replace(cognome, ' ', '')) || '@demo.leone'
+       lower(nome || '.' || replace(cognome, ' ', '')) || '@demo.corsia'
 from staff_demo;
 insert into account (id, persona_id, email, password_hash)
 select ('00000000-0000-0000-0000-00000000' || (1400 + n)::text)::uuid, ('00000000-0000-0000-0000-00000000' || (1300 + n)::text)::uuid,
-       lower(nome || '.' || replace(cognome, ' ', '')) || '@demo.leone', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'
+       lower(nome || '.' || replace(cognome, ' ', '')) || '@demo.corsia', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'
 from staff_demo;
 insert into assegnazione_ruolo (account_id, ruolo, impianto_id, dal)
 select ('00000000-0000-0000-0000-00000000' || (1400 + n)::text)::uuid, 'STAFF', '00000000-0000-0000-0000-0000000000b1', current_date - 400

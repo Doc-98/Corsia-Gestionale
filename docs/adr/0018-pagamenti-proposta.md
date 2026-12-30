@@ -8,7 +8,7 @@ braccialetto, servizi a crediti con simulatore, 24/10/2026: vedi «Come sono fat
 
 **Contesto.** Il gestionale deve servire a una società sportiva qualsiasi (vedi «Principi» in `docs/architettura.md`):
 listino, sconti, rate, rimborsi e regole cambiano da una società all'altra e da una stagione all'altra. Le regole della
-Leone XIII Sport (`docs/gestionale-attuale.md`) sono l'esempio e i dati demo. Ogni automatismo che limita è
+Corsia Sport (`docs/gestionale-attuale.md`) sono l'esempio e i dati demo. Ogni automatismo che limita è
 un'opzione con i suoi tempi, o un permesso.
 
 **Proposta.**
@@ -44,7 +44,7 @@ un'opzione con i suoi tempi, o un permesso.
 9. **Servizi a crediti** (phon, docce): ogni servizio ha un prezzo in crediti e utilizzi gratuiti al giorno (es. la
    prima doccia). Le macchine, registrate come dispositivi con una chiave propria, chiamano il server con il codice
    del braccialetto: il server risponde sì/no e scala i crediti. Il protocollo delle macchine vere è da verificare
-   (marca e modello): se non si può cambiare, serve un adattatore. Alla Leone le centraline sono Romano Control
+   (marca e modello): se non si può cambiare, serve un adattatore. Nella società di riferimento le centraline sono Romano Control
    Systems (foto descritte in `docs/gestionale-attuale.md`); tre strade, da scegliere quando sapremo dove sta il credito:
    a) la centralina chiede a un server: il gestionale espone l'API, o un adattatore traduce il protocollo Romano;
    b) il credito è scritto sul braccialetto: il gestionale lo scrive con un lettore/scrittore in segreteria, con le
@@ -56,9 +56,9 @@ un'opzione con i suoi tempi, o un permesso.
     impostabile; PDF A4 da stampare o mandare per email; intestate a chi paga (spesso il genitore) con il beneficiario
     e i codici fiscali, come servono per detrazioni e welfare. La fattura: dati del cliente e numerazione propria;
     l'invio allo SdI (fattura elettronica) è da decidere con chi la emette oggi.
-11. **Cassa**: apertura con fondo cassa, chiusura (alla Leone la fa chi è in segreteria, a fine turno) con totali per
+11. **Cassa**: apertura con fondo cassa, chiusura (nella società di riferimento la fa chi è in segreteria, a fine turno) con totali per
     metodo, contanti attesi e contati, differenza; elenco degli incassi esportabile per l'amministrazione. Da
-    impostare: una cassa unica o una per postazione (la Leone ha due postazioni), fondo cassa fisso o scritto a ogni
+    impostare: una cassa unica o una per postazione (la società di riferimento ha due postazioni), fondo cassa fisso o scritto a ogni
     apertura, chiusura per turno o per giornata.
 12. **Precedenza nei rinnovi**: periodo di prelazione per la stagione nuova; le richieste di iscrizione vanno in coda
     in ordine di arrivo, prima chi era iscritto nella stagione precedente e i gruppi con precedenza (es. alunni), poi
@@ -96,7 +96,7 @@ paga) → 10–11 (ricevute e cassa) → 12 (rinnovi).
   la segreteria non spiega come si chiude la cassa oggi. (Superato dalla parte 11, fatta configurabile senza aspettare.)
 
 **Come sono fatte le parti 7–9.**
-- Il credito sta **sul server**, non sul braccialetto (che porta solo il numero di serie, come quello della Leone): i
+- Il credito sta **sul server**, non sul braccialetto (che porta solo il numero di serie, come quello della società di riferimento): i
   saldi sono della **persona**, e la segreteria ricarica dall'anagrafica senza dover leggere il braccialetto.
 - Borsellino nel modulo `pagamenti` (classe `Borsellino`): movimenti in euro e in crediti. Gli euro in entrata hanno
   una scadenza (regola «validità») e le uscite consumano prima quelli che scadono prima; ogni notte gli euro scaduti
@@ -157,7 +157,7 @@ elettronica, cosa serve all'amministrazione).
 - Modulo `cassa` (dipende da pagamenti, identita, societa). Migrazione V28: `cassa`, `impostazioni_cassa` (una riga),
   `sessione_cassa`, `movimento_cassa`; in più `metodo_pagamento.contanti` (quali metodi finiscono nel cassetto: non
   più riconosciuti dal nome) e `cassa_id` su `pagamento` e `uscita`.
-- Fatta senza aspettare come si chiude oggi la cassa alla Leone: le tre scelte dell'elenco sopra sono impostazioni.
+- Fatta senza aspettare come si chiude oggi la cassa nella società di riferimento: le tre scelte dell'elenco sopra sono impostazioni.
   **Casse**: una sola, o una per postazione (ogni computer sceglie la sua nella pagina Incassi; la scelta resta sul
   dispositivo e va con ogni richiesta nell'intestazione `X-Cassa`; senza, o con una cassa che non c'è più, la
   principale). **Fondo**: fisso (si lascia sempre lo stesso, il resto si versa), riportato (si riparte da quello

@@ -2,9 +2,9 @@
 
 -- ── Segreteria ──────────────────────────────────────────────────────────────
 insert into persona (id, nome, cognome, email) values
-    ('00000000-0000-0000-0000-000000000110', 'Anna', 'Villa', 'segreteria@demo.leone');
+    ('00000000-0000-0000-0000-000000000110', 'Anna', 'Villa', 'segreteria@demo.corsia');
 insert into account (id, persona_id, email, password_hash) values
-    ('00000000-0000-0000-0000-000000000210', '00000000-0000-0000-0000-000000000110', 'segreteria@demo.leone',
+    ('00000000-0000-0000-0000-000000000210', '00000000-0000-0000-0000-000000000110', 'segreteria@demo.corsia',
      '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e');
 insert into assegnazione_ruolo (account_id, ruolo, impianto_id) values
     ('00000000-0000-0000-0000-000000000210', 'SEGRETERIA', '00000000-0000-0000-0000-0000000000b1');

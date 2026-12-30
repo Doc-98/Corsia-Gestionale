@@ -73,7 +73,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: leone-gestionale-windows-${{ env.VERSIONE }}
+          name: corsia-gestionale-windows-${{ env.VERSIONE }}
           path: |
             desktop/src-tauri/target/release/bundle/msi/*.msi
             desktop/src-tauri/target/release/bundle/nsis/*.exe

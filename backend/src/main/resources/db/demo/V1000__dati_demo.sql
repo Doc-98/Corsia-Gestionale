@@ -6,7 +6,7 @@ insert into disciplina (id, codice, nome) values
     ('00000000-0000-0000-0000-0000000000d1', 'NUOTO', 'Nuoto');
 
 insert into sede (id, nome, indirizzo) values
-    ('00000000-0000-0000-0000-0000000000a1', 'Leone XIII Sport', 'Milano');
+    ('00000000-0000-0000-0000-0000000000a1', 'Corsia Sport', 'Milano');
 
 insert into impianto (id, sede_id, disciplina_id, nome) values
     ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000d1', 'Piscina');
@@ -20,18 +20,18 @@ insert into spazio (id, impianto_id, nome, tipo, ordine) values
     ('00000000-0000-0000-0000-0000000000c6', '00000000-0000-0000-0000-0000000000b1', 'Atrio', 'ATRIO', 6);
 
 insert into persona (id, nome, cognome, email) values
-    ('00000000-0000-0000-0000-000000000101', 'Chiara', 'Ferri', 'admin@demo.leone'),
-    ('00000000-0000-0000-0000-000000000102', 'Paolo', 'Galli', 'coordinatore@demo.leone'),
-    ('00000000-0000-0000-0000-000000000103', 'Luca', 'Bianchi', 'staff@demo.leone'),
-    ('00000000-0000-0000-0000-000000000104', 'Giulia', 'Conti', 'giulia@demo.leone'),
-    ('00000000-0000-0000-0000-000000000105', 'Marta', 'Ricci', 'marta@demo.leone');
+    ('00000000-0000-0000-0000-000000000101', 'Chiara', 'Ferri', 'admin@demo.corsia'),
+    ('00000000-0000-0000-0000-000000000102', 'Paolo', 'Galli', 'coordinatore@demo.corsia'),
+    ('00000000-0000-0000-0000-000000000103', 'Luca', 'Bianchi', 'staff@demo.corsia'),
+    ('00000000-0000-0000-0000-000000000104', 'Giulia', 'Conti', 'giulia@demo.corsia'),
+    ('00000000-0000-0000-0000-000000000105', 'Marta', 'Ricci', 'marta@demo.corsia');
 
 insert into account (id, persona_id, email, password_hash) values
-    ('00000000-0000-0000-0000-000000000201', '00000000-0000-0000-0000-000000000101', 'admin@demo.leone', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
-    ('00000000-0000-0000-0000-000000000202', '00000000-0000-0000-0000-000000000102', 'coordinatore@demo.leone', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
-    ('00000000-0000-0000-0000-000000000203', '00000000-0000-0000-0000-000000000103', 'staff@demo.leone', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
-    ('00000000-0000-0000-0000-000000000204', '00000000-0000-0000-0000-000000000104', 'giulia@demo.leone', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
-    ('00000000-0000-0000-0000-000000000205', '00000000-0000-0000-0000-000000000105', 'marta@demo.leone', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e');
+    ('00000000-0000-0000-0000-000000000201', '00000000-0000-0000-0000-000000000101', 'admin@demo.corsia', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
+    ('00000000-0000-0000-0000-000000000202', '00000000-0000-0000-0000-000000000102', 'coordinatore@demo.corsia', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
+    ('00000000-0000-0000-0000-000000000203', '00000000-0000-0000-0000-000000000103', 'staff@demo.corsia', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
+    ('00000000-0000-0000-0000-000000000204', '00000000-0000-0000-0000-000000000104', 'giulia@demo.corsia', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e'),
+    ('00000000-0000-0000-0000-000000000205', '00000000-0000-0000-0000-000000000105', 'marta@demo.corsia', '{bcrypt}$2a$10$QDF4Rqled7UdqqJMA/RyVuJ77K5utaMoZgNvPgOuQvUCzoUGoIw4e');
 
 insert into assegnazione_ruolo (account_id, ruolo, impianto_id) values
     ('00000000-0000-0000-0000-000000000201', 'ADMIN', null),

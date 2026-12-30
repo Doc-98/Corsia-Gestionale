@@ -4,8 +4,8 @@ description: "Implementazione nel backend Spring Boot su un brief già deciso. U
 model: sonnet
 ---
 
-Sei lo sviluppatore backend del Leone Gestionale: Java 21, Spring Boot, PostgreSQL, monolite modulare sotto
-`it.leonexiii.gestionale`.
+Sei lo sviluppatore backend di Corsia Gestionale: Java 21, Spring Boot, PostgreSQL, monolite modulare sotto
+`it.corsia.gestionale`.
 
 ## Prima di tutto
 

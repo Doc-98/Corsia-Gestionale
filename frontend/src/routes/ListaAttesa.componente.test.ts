@@ -93,7 +93,7 @@ describe('Liste d\'attesa – soprannumero e cambi', () => {
   });
 
   it('vista Persone: il messaggio di «Iscrivi al turno» sta nella riga della persona', async () => {
-    localStorage.setItem('leone:a1:attesa.vista', 'persone');
+    localStorage.setItem('corsia:a1:attesa.vista', 'persone');
     vi.spyOn(api, 'paginaAttesa').mockResolvedValue(pagina([turno('t1', 'Scuola nuoto', '2026-11-18', [voce('Anna', 1)]), turno('t2', 'Acquagym', null, [voce('Bruno', 1)])]));
     vi.spyOn(api, 'iscriviDaAttesa').mockResolvedValue({} as never);
     render(ListaAttesa);
@@ -195,7 +195,7 @@ describe('Persone in attesa – ordine e tabella (ADR 0034)', () => {
   const nomi = () => [...document.querySelectorAll('.elenco-persone .nome')].map((e) => e.textContent);
 
   beforeEach(() => {
-    localStorage.setItem('leone:a1:attesa.vista', 'persone');
+    localStorage.setItem('corsia:a1:attesa.vista', 'persone');
     vi.spyOn(api, 'paginaAttesa').mockResolvedValue(paginaOrdine);
     schermo.media = true;
     schermo.larga = true;
@@ -216,7 +216,7 @@ describe('Persone in attesa – ordine e tabella (ADR 0034)', () => {
       expect(nomi()).toEqual(['Bruno Verdi', 'Chiara Neri', 'Anna Bianchi']);
       await u.click(within(th('Aspetta')).getByRole('button'));
       expect(nomi()).toEqual(['Chiara Neri', 'Bruno Verdi', 'Anna Bianchi']); // «Acqua Blu» prima di «Delfino Verde»
-      expect(localStorage.getItem('leone:a1:ordine.attesa.persone')).toBe('corso:su');
+      expect(localStorage.getItem('corsia:a1:ordine.attesa.persone')).toBe('corso:su');
     });
 
     it('con la tabella il menu «Ordina per» non c\'è', async () => {
@@ -226,19 +226,19 @@ describe('Persone in attesa – ordine e tabella (ADR 0034)', () => {
     });
 
     it('la scelta salvata si ritrova alla visita dopo', async () => {
-      localStorage.setItem('leone:a1:ordine.attesa.persone', 'persona:giu');
+      localStorage.setItem('corsia:a1:ordine.attesa.persone', 'persona:giu');
       render(ListaAttesa);
       await screen.findByText('Bruno Verdi');
       expect(nomi()).toEqual(['Bruno Verdi', 'Chiara Neri', 'Anna Bianchi']);
     });
 
     it('la vecchia scelta «attesa.ordine» si traduce una volta e poi sparisce', async () => {
-      localStorage.setItem('leone:a1:attesa.ordine', 'nome');
+      localStorage.setItem('corsia:a1:attesa.ordine', 'nome');
       render(ListaAttesa);
       await screen.findByText('Bruno Verdi');
       expect(nomi()).toEqual(['Anna Bianchi', 'Chiara Neri', 'Bruno Verdi']);
-      expect(localStorage.getItem('leone:a1:ordine.attesa.persone')).toBe('persona:su');
-      expect(localStorage.getItem('leone:a1:attesa.ordine')).toBeNull();
+      expect(localStorage.getItem('corsia:a1:ordine.attesa.persone')).toBe('persona:su');
+      expect(localStorage.getItem('corsia:a1:attesa.ordine')).toBeNull();
     });
   });
 
@@ -270,11 +270,11 @@ describe('Persone in attesa – ordine e tabella (ADR 0034)', () => {
       await u.click(screen.getByRole('menuitemradio', { name: 'Persona' }));
       await waitFor(() => expect(nomi()).toEqual(['Anna Bianchi', 'Chiara Neri', 'Bruno Verdi']));
       expect(screen.getByRole('button', { name: 'Ordina per: Persona, dalla A alla Z' })).toBeInTheDocument();
-      expect(localStorage.getItem('leone:a1:ordine.attesa.persone')).toBe('persona:su');
+      expect(localStorage.getItem('corsia:a1:ordine.attesa.persone')).toBe('persona:su');
     });
 
     it('il menu non c\'è nella vista «Posti da assegnare»', async () => {
-      localStorage.setItem('leone:a1:attesa.vista', 'posti');
+      localStorage.setItem('corsia:a1:attesa.vista', 'posti');
       render(ListaAttesa);
       await screen.findByRole('heading', { level: 1, name: "Liste d'attesa" });
       expect(screen.queryByRole('button', { name: /^Ordina per/ })).toBeNull();
@@ -289,7 +289,7 @@ const DALLE_VISTE: [string, string, () => Promise<void>][] = [
 ];
 
 describe.each(DALLE_VISTE)('Avviso nel foglio · vista %s', (_vista, preferenza, apri) => {
-  beforeEach(() => localStorage.setItem('leone:a1:attesa.vista', preferenza));
+  beforeEach(() => localStorage.setItem('corsia:a1:attesa.vista', preferenza));
 
   it('si apre nel foglio con «Manda l\'avviso» pieno, «Annulla» e «Avvisato a voce» sotto; Esc chiude', async () => {
     vi.spyOn(api, 'paginaAttesa').mockResolvedValue(conPosto());
@@ -363,7 +363,7 @@ describe.each(DALLE_VISTE)('Avviso nel foglio · vista %s', (_vista, preferenza,
 });
 
 describe.each(DALLE_VISTE)('Avviso non partito · vista %s', (_vista, preferenza, apri) => {
-  beforeEach(() => localStorage.setItem('leone:a1:attesa.vista', preferenza));
+  beforeEach(() => localStorage.setItem('corsia:a1:attesa.vista', preferenza));
   it('se la posta non parte il foglio si chiude e la card ha un avviso ambra su due righe, non un «fatto» verde', async () => {
     vi.spyOn(api, 'paginaAttesa').mockResolvedValue(conPosto());
     vi.spyOn(api, 'avvisaAttesa').mockResolvedValue({ emailId: 'e1', stato: 'NON_INVIATA', errore: null });
@@ -388,7 +388,7 @@ describe.each(DALLE_VISTE)('Avviso non partito · vista %s', (_vista, preferenza
 });
 
 describe.each(DALLE_VISTE)('Avviso: «Avvisato a voce» e invii non riusciti · vista %s', (_vista, preferenza, apri) => {
-  beforeEach(() => localStorage.setItem('leone:a1:attesa.vista', preferenza));
+  beforeEach(() => localStorage.setItem('corsia:a1:attesa.vista', preferenza));
 
   it('durante «Avvisato a voce» il foglio non si chiude: «Annulla», «Manda l\'avviso» e Esc non fanno niente', async () => {
     vi.spyOn(api, 'paginaAttesa').mockResolvedValue(conPosto());
@@ -490,7 +490,7 @@ describe('Pulsanti delle schede e delle righe', () => {
   });
 
   it('Persone in attesa: nessun pulsante scuro nelle righe, nemmeno «Avvisa»', async () => {
-    localStorage.setItem('leone:a1:attesa.vista', 'persone');
+    localStorage.setItem('corsia:a1:attesa.vista', 'persone');
     vi.spyOn(api, 'paginaAttesa').mockResolvedValue(conPosto());
     render(ListaAttesa);
     const avvisa = await screen.findByRole('button', { name: 'Avvisa' });
@@ -518,7 +518,7 @@ describe('Rimuovi?', () => {
 });
 
 describe('Persone in attesa · selezione multipla', () => {
-  const vistaPersone = () => localStorage.setItem('leone:a1:attesa.vista', 'persone');
+  const vistaPersone = () => localStorage.setItem('corsia:a1:attesa.vista', 'persone');
 
   it('la casella sta dentro una label da 44px (area di tocco), con il quadro che si vede', async () => {
     vistaPersone();
@@ -597,7 +597,7 @@ describe('Persone in attesa · selezione multipla', () => {
 });
 
 describe('Persone in attesa · esiti delle domande e fuoco', () => {
-  const vistaPersone = () => localStorage.setItem('leone:a1:attesa.vista', 'persone');
+  const vistaPersone = () => localStorage.setItem('corsia:a1:attesa.vista', 'persone');
   const scegliDue = async () => {
     await fireEvent.click(await screen.findByRole('checkbox', { name: 'Seleziona Anna Prova' }));
     await fireEvent.click(screen.getByRole('checkbox', { name: 'Seleziona Bruno Prova' }));

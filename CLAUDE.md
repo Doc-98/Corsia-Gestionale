@@ -1,4 +1,4 @@
-# Leone Gestionale – istruzioni per le sessioni di lavoro
+# Corsia Gestionale – istruzioni per le sessioni di lavoro
 
 - Si lavora su più sessioni in parallelo: **prima di ogni lavoro riallineati con `main`** (`git pull --ff-only`) e
   controlla l'issue GitHub **«Lavori in corso» (#68)**.
@@ -6,7 +6,7 @@
   Termini tecnici standard (controller, repository, DTO) restano in inglese.
 - Architettura e decisioni: `docs/architettura.md`, `docs/modello-dati.md` e `docs/adr/`. Una decisione nuova e
   importante → un nuovo ADR.
-- Backend: monolite modulare, un pacchetto per modulo sotto `it.leonexiii.gestionale`. Un modulo non legge le
+- Backend: monolite modulare, un pacchetto per modulo sotto `it.corsia.gestionale`. Un modulo non legge le
   tabelle di un altro: usa le classi pubbliche dell'altro modulo (es. `identita.Persone`) o gli id.
 - Lo schema si modifica **solo** con nuove migrazioni Flyway (`V<n>__descrizione.sql`), mai cambiando quelle già
   pubblicate. Dati demo in `db/demo` (profilo `demo`), solo persone inventate; scenari in `docs/scenari-demo.md`.
@@ -31,7 +31,7 @@
 - Monorepo: `backend/` (Spring Boot, Flyway, Spring Modulith; `./mvnw -B -ntp verify`), `frontend/` (Svelte 5 + Vite),
   `desktop/` (Tauri). Postgres per lo sviluppo: `docker compose -f infra/docker-compose.yml up -d` (porta 5432,
   utente `gestionale`); ogni agente ha il suo database (vedi sotto).
-- Demo: profilo `demo`, account `admin@ / segreteria@ / coordinatore@ / staff@demo.leone`, password `demo1234`.
+- Demo: profilo `demo`, account `admin@ / segreteria@ / coordinatore@ / staff@demo.corsia`, password `demo1234`.
   Se i dati demo non si caricano tutti, ripartire da un database demo nuovo invece di correggerlo a mano.
 - Backend demo: `SPRING_PROFILES_ACTIVE=demo DB_URL=jdbc:postgresql://localhost:5432/<db> DB_USER=… DB_PASSWORD=…
   java -jar backend/target/gestionale-0.1.0-SNAPSHOT.jar` (porta con `SERVER_PORT`); frontend: `npx vite` in
@@ -83,8 +83,8 @@ Claude e Antigravity condividono questo file, `docs/regole-dominio.md`, il desig
 (Antigravity legge anche `GEMINI.md` e `.agents/skills/`).
 
 - **Cartelle, DB e porte separati** (`git worktree` sullo stesso repository):
-  - Claude: `..\leone-gestionale-claude`, DB `gestionale_claude`, backend `8080`, Vite `5173`.
-  - Antigravity: `leone-gestionale`, DB `gestionale_agy`, backend `8081`, Vite `5174` (`BACKEND_URL=http://localhost:8081`).
+  - Claude: `..\corsia-gestionale-claude`, DB `gestionale_claude`, backend `8080`, Vite `5173`.
+  - Antigravity: cartella principale del clone, DB `gestionale_agy`, backend `8081`, Vite `5174` (`BACKEND_URL=http://localhost:8081`).
 - **Coordinamento live:** l'issue GitHub **«Lavori in corso» (#68)** (`gh issue view 68` / `gh issue edit 68`) elenca
   chi lavora su cosa, branch, aree, file condivisi (`App.svelte`, `api.ts`, `app.css`) e **numeri prenotati**. Prima di
   creare `V<n>`, `V10xx` o un ADR, prenotare lì il numero sequenziale successivo (niente intervalli saltati per Flyway;

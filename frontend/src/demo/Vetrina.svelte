@@ -13,11 +13,11 @@
   /** Account demo per l'accesso rapido (password di tutti: demo1234, vedi db/demo). */
   const ACCOUNT: Record<App, { email: string; nome: string }[]> = {
     gestionale: [
-      { email: 'segreteria@demo.leone', nome: 'Segreteria' },
-      { email: 'coordinatore@demo.leone', nome: 'Coordinatore' },
-      { email: 'admin@demo.leone', nome: 'Amministratore' },
-      { email: 'staff@demo.leone', nome: 'Staff spogliatoi (Luca)' },
-      { email: 'federico.mauri@demo.leone', nome: 'Istruttore (Federico)' },
+      { email: 'segreteria@demo.corsia', nome: 'Segreteria' },
+      { email: 'coordinatore@demo.corsia', nome: 'Coordinatore' },
+      { email: 'admin@demo.corsia', nome: 'Amministratore' },
+      { email: 'staff@demo.corsia', nome: 'Staff spogliatoi (Luca)' },
+      { email: 'federico.mauri@demo.corsia', nome: 'Istruttore (Federico)' },
     ],
     famiglie: [],
   };
@@ -123,7 +123,7 @@
     <header class="h-testa">
       <Marchio misura={64} />
       <div>
-        <h1>Leone Gestionale</h1>
+        <h1>Corsia Gestionale</h1>
         <p>Scegli cosa provare. Da ogni versione puoi passare alle altre con la barra in alto.</p>
       </div>
     </header>

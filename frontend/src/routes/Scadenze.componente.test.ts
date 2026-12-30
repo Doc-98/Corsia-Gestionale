@@ -97,7 +97,7 @@ describe('Scadenze – scarica l\'elenco (ADR 0034)', () => {
   });
 
   it('scarica «<prefisso>-scadenze-<oggi>.csv» con BOM, «;» e virgolette', async () => {
-    ambiente.societa = 'Leone XIII Sport';
+    ambiente.societa = 'Corsia Sport';
     vi.spyOn(api, 'scadenze').mockResolvedValue({ ...vuote, certificati: [cert as never] });
     const creato = vi.fn(() => 'blob:prova');
     Object.assign(URL, { createObjectURL: creato, revokeObjectURL: vi.fn() });
@@ -107,7 +107,7 @@ describe('Scadenze – scarica l\'elenco (ADR 0034)', () => {
     const pulsante = await screen.findByRole('button', { name: "Scarica l'elenco (.csv)" });
     await waitFor(() => expect(pulsante).toBeEnabled());
     await fireEvent.click(pulsante);
-    expect(nomi).toEqual(['leone-scadenze-2026-11-18.csv']);
+    expect(nomi).toEqual(['corsia-scadenze-2026-11-18.csv']);
     const byte = new Uint8Array(await (creato.mock.calls[0] as unknown as [Blob])[0].arrayBuffer());
     expect([...byte.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
     const testo = new TextDecoder().decode(byte.slice(3));

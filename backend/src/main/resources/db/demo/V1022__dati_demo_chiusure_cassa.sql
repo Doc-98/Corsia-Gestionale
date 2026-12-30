@@ -4,7 +4,7 @@
 do $$
 declare
     cassa   uuid := '00000000-0000-0000-0000-00000000ca01';
-    segr    uuid := (select persona_id from account where email = 'segreteria@demo.leone');
+    segr    uuid := (select persona_id from account where email = 'segreteria@demo.corsia');
     giorno  date;
     dal     timestamptz := (current_date - 14)::timestamp at time zone 'Europe/Rome';
     fine    timestamptz;
