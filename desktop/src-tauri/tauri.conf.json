@@ -59,7 +59,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDczQTE3ODY2OEY3RUM1Q0UKUldUT3hYNlBabmloYzhFRmU3QVBmYUo3NnVWbTBqMzVVUllVSERTN3R6UkZ0bXZBWmZJcjg2MkcK",
       "endpoints": [
-        "https://github.com/Doc-98/leone-gestionale/releases/latest/download/latest.json"
+        "https://github.com/Doc-98/Corsia-Gestionale/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"

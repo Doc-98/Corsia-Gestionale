@@ -8,7 +8,7 @@ a mano su ogni computer. Con più postazioni in società non è sostenibile.
 **Decisione.**
 
 - **Updater di Tauri** (`tauri-plugin-updater`): il programma legge
-  `https://github.com/Doc-98/leone-gestionale/releases/latest/download/latest.json` e, se la versione è più alta,
+  `https://github.com/Doc-98/Corsia-Gestionale/releases/latest/download/latest.json` e, se la versione è più alta,
   scarica l'installer `.msi`, lo installa (modalità «passive»: si vede l'avanzamento, Windows chiede il permesso di
   amministratore) e si riapre.
 - **Pubblicazione dalla CI**: a ogni modifica di `desktop/` su `main` il workflow «Programma Windows» costruisce su

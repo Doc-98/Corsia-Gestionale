@@ -119,11 +119,11 @@ Scegli una cartella dove tenere i progetti (es. `Documenti\GitRepos`), poi:
 
 ```powershell
 cd $HOME\Documents\GitRepos          # o la cartella che preferisci
-git clone https://github.com/Doc-98/leone-gestionale.git
-cd leone-gestionale
+git clone https://github.com/Doc-98/Corsia-Gestionale.git
+cd Corsia-Gestionale
 ```
 
-Da qui in poi i comandi partono sempre da questa cartella, `leone-gestionale` (la «cartella del progetto»).
+Da qui in poi i comandi partono sempre da questa cartella, `Corsia-Gestionale` (la «cartella del progetto»).
 
 ### 2. Avviare il database
 
@@ -321,7 +321,7 @@ poi apre l'interfaccia servita da lì. Per questo:
 
 ### Installarlo (la prima volta)
 
-1. Apri la pagina dell'ultima versione: https://github.com/Doc-98/leone-gestionale/releases/latest
+1. Apri la pagina dell'ultima versione: https://github.com/Doc-98/Corsia-Gestionale/releases/latest
 2. In «Assets» scarica il file `Leone.Gestionale_…_x64_it-IT.msi` e aprilo.
 3. Windows può mostrare «Windows ha protetto il PC» (il programma non ha ancora una firma digitale a pagamento): «Ulteriori
    informazioni» → «Esegui comunque». L'installazione chiede il permesso di amministratore.
