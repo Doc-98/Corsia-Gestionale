@@ -598,8 +598,10 @@ class AvvisiScatolaNeraTest extends ProvaApi {
             // Puliamo eventuali vecchi da leggere di marta per avere un conteggio pulito
             ok(marta.post("/api/avvisi/letti", "{}"));
 
+            // domani: «già letti» mostra solo i 10 più recenti, e questi devono stare davanti a quelli degli altri test
+            String domani = java.time.LocalDate.now(AmbienteDiProva.ROMA).plusDays(1).toString();
             // Creiamo 2 avvisi con un piccolo intervallo temporale reale (o orologio esplicito)
-            orologio.alle("2026-12-15T10:00:00");
+            orologio.alle(domani + "T10:00:00");
             String k1 = "TEST_LETTURA_1:" + sfx();
             avvisi.crea(TipoAvviso.RICHIESTA_DA_GESTIRE, new Avvisi.NuovoAvviso(
                 k1, UUID.randomUUID(), "Avviso uno " + k1, "Testo 1", "Piscina",
@@ -607,7 +609,7 @@ class AvvisiScatolaNeraTest extends ProvaApi {
 
             String oraDopoUno = (String) riepilogo(marta).get("ora");
 
-            orologio.alle("2026-12-15T10:05:00");
+            orologio.alle(domani + "T10:05:00");
             String k2 = "TEST_LETTURA_2:" + sfx();
             avvisi.crea(TipoAvviso.RICHIESTA_DA_GESTIRE, new Avvisi.NuovoAvviso(
                 k2, UUID.randomUUID(), "Avviso due " + k2, "Testo 2", "Piscina",
@@ -623,7 +625,7 @@ class AvvisiScatolaNeraTest extends ProvaApi {
             assertThat(daLeggere(marta)).extracting(a -> a.get("id")).contains(id1, id2);
 
             // Idempotenza (R8): rileggere id1 con orologio avanti da' 204 e NON cambia lettoIl
-            orologio.alle("2026-12-15T10:20:00");
+            orologio.alle(domani + "T10:20:00");
             assertThat(coord.post("/api/avvisi/" + id1 + "/letto", "{}").statusCode()).isEqualTo(204);
             String lettoIl2 = (String) giaLetti(coord).stream().filter(a -> id1.equals(a.get("id"))).findFirst().orElseThrow().get("lettoIl");
             assertThat(lettoIl2).isEqualTo(lettoIl1);
