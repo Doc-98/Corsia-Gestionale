@@ -333,7 +333,8 @@ class PianificazioneERichiesteTest extends ProvaApi {
         assertThat(staff.get("/api/staff/persone").statusCode()).isEqualTo(403);
         // lo staff vede i colleghi (non sé stesso) e i loro turni, per proporre scambi
         assertThat(staff.get("/api/staff/colleghi").body()).contains("Giulia Conti").doesNotContain("Luca Bianchi");
+        // tre settimane: nella chiusura per le feste (24/12–6/1) i dati demo non hanno turni
         String oggi = java.time.LocalDate.now().toString();
-        assertThat(staff.get("/api/turni/staff?da=" + oggi + "&a=" + java.time.LocalDate.now().plusDays(7)).body()).contains("Marta Ricci");
+        assertThat(staff.get("/api/turni/staff?da=" + oggi + "&a=" + java.time.LocalDate.now().plusDays(21)).body()).contains("Marta Ricci");
     }
 }
